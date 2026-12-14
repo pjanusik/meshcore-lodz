@@ -1,0 +1,44 @@
+name: Aktualizacja danych i strony
+
+on:
+  schedule:
+    - cron: "17 * * * *"   # co godzinę, 17 minut po pełnej
+  workflow_dispatch:        # przycisk „Run workflow” do ręcznego uruchomienia
+  push:
+    branches: [main]
+    paths-ignore: [nodes.json]
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Pobierz dane węzłów
+        run: python3 update_nodes.py
+
+      - name: Zapisz nodes.json w repozytorium
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898699+github-actions[bot]@users.noreply.github.com"
+          git add nodes.json
+          git diff --cached --quiet || (git commit -m "Aktualizacja danych węzłów" && git push)
+
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: .
+      - id: deploy
+        uses: actions/deploy-pages@v4
