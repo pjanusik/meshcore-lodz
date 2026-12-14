@@ -1,0 +1,874 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zasięg sieci MeshCore Łódzkie</title>
+<meta name="claude:search" content="Serwis regionalnej sieci radiowej MeshCore dla województwa łódzkiego z osobnymi podstronami: czym jest MeshCore, zasięg sieci z mapą węzłów, jak zacząć, wybór sprzętu, konfiguracja nadajnika, baza wiedzy z teorią LoRa, poradnikami i kalkulatorem SNR oraz baterii, o nas i kontakt. Ciemny, techniczny wygląd z ilustracjami w stylu portalu społeczności sieci mesh LoRa.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0b1113;--s1:#111a1d;--s2:#172327;--line:#24343a;--ink:#e6eef0;--txt:#c4d2d6;--mut:#93a7ad;--acc:#ff5a4e;--rep:#ff5a4e;--room:#f2c14e;--comp:#5ec8e5;--ok:#5fd39a}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Inter Tight",Inter,sans-serif;line-height:1.08;margin:0;font-weight:700}
+a{color:inherit}p{margin:0 0 14px}.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+.mut{color:var(--mut)}pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere}
+button{font:inherit;color:inherit;cursor:pointer}:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.view{display:none}.view.on{display:block}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut)}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<style>
+header{position:sticky;top:0;z-index:30;background:rgba(11,17,19,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;gap:20px;height:66px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font:700 19px "Inter Tight",sans-serif;white-space:nowrap}
+.logo b{color:var(--acc)}
+.nav{display:flex;gap:2px;margin-left:auto;align-items:center}
+.dd{position:relative}
+.nav>a,.dd>button{display:flex;align-items:center;gap:6px;text-decoration:none;color:var(--txt);padding:10px 12px;border-radius:8px;font-size:15px;white-space:nowrap;background:none;border:0;min-height:44px}
+.nav>a:hover,.dd>button:hover,.nav .cur{color:var(--ink);background:var(--s2)}
+.dd>button::after{content:"";width:7px;height:7px;border:solid var(--mut);border-width:0 1.6px 1.6px 0;transform:rotate(45deg) translateY(-2px)}
+.menu{position:absolute;top:100%;left:0;min-width:250px;background:var(--s1);border:1px solid var(--line);border-radius:12px;padding:8px;display:none;box-shadow:0 16px 40px rgba(0,0,0,.5)}
+.dd:hover .menu,.dd:focus-within .menu,.dd.open .menu{display:block}
+.menu a{display:block;text-decoration:none;padding:10px 12px;border-radius:8px;color:var(--txt)}
+.menu a small{display:block;color:var(--mut);font-size:13px}
+.menu a:hover,.menu a.cur{background:var(--s2);color:var(--ink)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 18px;border-radius:10px;background:var(--acc);color:#1a0705;font-weight:600;text-decoration:none;border:0;white-space:nowrap}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+#burger{display:none;margin-left:auto;width:44px;height:44px;border-radius:10px;background:var(--s2);border:1px solid var(--line)}
+@media(max-width:980px){.nav{display:none;position:absolute;top:66px;left:0;right:0;flex-direction:column;align-items:stretch;background:var(--s1);border-bottom:1px solid var(--line);padding:10px 16px 16px;max-height:calc(100vh - 66px);overflow:auto}.nav.open{display:flex}.menu{position:static;display:block;border:0;box-shadow:none;padding:0 0 0 12px;background:none}.dd>button::after{display:none}#burger{display:block}header .hbtn{display:none}}
+</style>
+<header><div class="wrap">
+<a class="logo" href="#start"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><path d="M6 22 15 7 24 20 6 22M15 7v15" fill="none" stroke="#93a7ad" stroke-width="1.4"/><circle cx="6" cy="22" r="3.2" fill="#ff5a4e"/><circle cx="15" cy="7" r="3.2" fill="#e6eef0"/><circle cx="24" cy="20" r="3.2" fill="#ff5a4e"/><circle cx="15" cy="22" r="2.4" fill="#f2c14e"/></svg>MeshCore <b>Łódzkie</b></a>
+<button id="burger" type="button" aria-label="Menu" aria-expanded="false">☰</button>
+<nav class="nav" id="nav" aria-label="Główna">
+<div class="dd"><button type="button">Sieć</button><div class="menu">
+<a href="#meshcore">Czym jest MeshCore<small>Jak działa sieć bez internetu</small></a>
+<a href="#zasieg">Zasięg sieci<small>Mapa i wykaz węzłów regionu</small></a>
+<a href="https://analyzer.marwoj.net/lcj#/live">Mapa na żywo ↗<small>Telemetria w analizatorze</small></a></div></div>
+<div class="dd"><button type="button">Jak zacząć?</button><div class="menu">
+<a href="#podstawy">Podstawy<small>Pierwsze radio w pięciu krokach</small></a>
+<a href="#sprzet">Wybór sprzętu<small>Płytki, anteny, zasilanie</small></a>
+<a href="#konfiguracja">Konfiguracja nadajnika<small>Companion i repeater</small></a></div></div>
+<div class="dd"><button type="button">Baza wiedzy</button><div class="menu">
+<a href="#baza">Wszystkie materiały</a>
+<a href="#teoria">Teoria i normy<small>LoRa, budżet łącza, przepisy</small></a>
+<a href="#poradniki">Poradniki krok po kroku</a>
+<a href="#kalkulator">Kalkulator SNR i baterii</a></div></div>
+<a href="#o-nas">O nas</a><a href="#kontakt">Kontakt</a>
+</nav>
+<a class="btn hbtn" href="https://analyzer.marwoj.net/lcj#/map">Mapa</a>
+</div></header>
+
+<style>
+.ph{padding:52px 0 36px;border-bottom:1px solid var(--line);background:linear-gradient(180deg,#0f1a1d,var(--bg))}
+.ph .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:40px;align-items:center}
+.ph h1{font-size:clamp(32px,4.6vw,50px)}
+.ph p.lead{font-size:17px;color:var(--txt);max-width:62ch;margin:16px 0 0}
+.crumb{font-size:14px;color:var(--mut);margin-bottom:14px}.crumb a{color:var(--mut)}
+.ph svg{width:100%;height:auto;max-height:260px}
+@media(max-width:860px){.ph .wrap{grid-template-columns:minmax(0,1fr)}.ph svg{max-height:200px}}
+.sec{padding:56px 0;border-bottom:1px solid var(--line)}
+.sec.alt{background:var(--s1)}
+.sec h2{font-size:clamp(26px,3.4vw,38px);margin-bottom:12px}
+.lead{color:var(--txt);max-width:68ch;margin:0 0 28px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.card{background:var(--s1);border:1px solid var(--line);border-radius:14px;padding:24px}
+.alt .card{background:var(--bg)}
+.card h3{font-size:20px;margin:14px 0 8px;display:flex;align-items:center;gap:10px}
+.card p{color:var(--txt)}.card p:last-child{margin:0}
+a.card{text-decoration:none;display:block;transition:border-color .15s}a.card:hover{border-color:#3d5359}
+.go{color:var(--acc);font-weight:600;font-size:15px}
+.dot{width:12px;height:12px;border-radius:50%;display:inline-block;flex:none}
+.prose{max-width:74ch;color:var(--txt)}.prose h3{color:var(--ink);font-size:21px;margin:28px 0 10px}.prose strong{color:var(--ink)}
+.prose ul,.prose ol{padding-left:22px}.prose li{margin-bottom:6px}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:center}
+.code{position:relative;background:#070c0d;border:1px solid var(--line);border-radius:12px;padding:16px 18px;font:14px/1.7 ui-monospace,SFMono-Regular,Menlo,monospace;color:#d6e3e6;white-space:pre;overflow-x:auto;margin:0 0 18px}
+.code .c{color:#6f878d}
+.cp{float:right;min-height:36px;padding:0 12px;border-radius:8px;background:var(--s2);border:1px solid var(--line);font:13px Inter,sans-serif;margin-left:10px}
+.callout{border:1px solid #4a2a27;background:#1a1112;border-radius:12px;padding:16px 18px;color:var(--txt)}
+.callout b{color:var(--ink)}
+@media(max-width:860px){.grid3,.grid2,.split{grid-template-columns:minmax(0,1fr)}}
+</style>
+
+<main id="main">
+
+<!-- ================= START ================= -->
+<style>
+.hero{border-bottom:1px solid var(--line);background:#0a1416;position:relative;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:24px;align-items:center;min-height:min(640px,82vh);padding-top:40px;padding-bottom:40px}
+.hero h1{font-size:clamp(36px,5.2vw,54px)}
+.hero p{font-size:17px;max-width:56ch;color:var(--txt);margin:18px 0 26px}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.hero svg{width:100%;height:auto}
+.pulse{animation:pl 2.6s ease-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes pl{0%{opacity:.9;transform:scale(.4)}100%{opacity:0;transform:scale(2.6)}}
+.flow{stroke-dasharray:4 10;animation:fl 1.6s linear infinite}@keyframes fl{to{stroke-dashoffset:-28}}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:14px;overflow:hidden;margin-top:-1px}
+.kpi{background:var(--s1);padding:22px}
+.kpi b{display:block;font:700 clamp(30px,3.6vw,42px)/1 "Inter Tight",sans-serif}
+.kpi span{color:var(--mut);font-size:14px}.kpi.hl b{color:var(--acc)}
+.bars{display:grid;gap:10px}
+.br{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr) 64px;gap:12px;align-items:center;font-size:14px}
+.br .t{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.br .b{height:12px;border-radius:6px;background:var(--s2)}.br .b i{display:block;height:100%;border-radius:6px;background:var(--acc)}
+.br .v{text-align:right;font-variant-numeric:tabular-nums;color:var(--txt)}
+@media(max-width:860px){.hero .wrap{grid-template-columns:minmax(0,1fr);min-height:0}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.br{grid-template-columns:minmax(0,1fr) 60px}.br .b{grid-column:1/-1;grid-row:2}}
+</style>
+<div class="view" data-view="start">
+<section class="hero"><div class="wrap">
+<div>
+<h1>Nasza lokalna sieć MeshCore w województwie łódzkim</h1>
+<p>Oddolna, otwarta sieć radiowa LoRa, która przenosi wiadomości tekstowe bez internetu i bez operatora. Repeatery na dachach, masztach i kominach od Wielunia po Łowicz tworzą wspólną siatkę, w której każdy węzeł pomaga przekazać wiadomość dalej.</p>
+<div class="cta"><a class="btn" href="#podstawy">Jak zacząć?</a><a class="btn ghost" href="#zasieg">Zobacz zasięg sieci</a></div>
+</div>
+<svg viewBox="0 0 640 440" role="img" aria-label="Ilustracja: nocna panorama miasta z fabrycznymi kominami i repeaterami połączonymi siecią radiową">
+<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0a1416"/><stop offset="1" stop-color="#14262a"/></linearGradient>
+<radialGradient id="moon" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ff5a4e" stop-opacity=".35"/><stop offset="1" stop-color="#ff5a4e" stop-opacity="0"/></radialGradient></defs>
+<rect width="640" height="440" fill="url(#sky)"/>
+<circle cx="500" cy="110" r="150" fill="url(#moon)"/>
+<g fill="#e6eef0" opacity=".5"><circle cx="60" cy="40" r="1"/><circle cx="140" cy="80" r="1.2"/><circle cx="250" cy="30" r="1"/><circle cx="330" cy="70" r="1"/><circle cx="420" cy="36" r="1.3"/><circle cx="590" cy="60" r="1"/><circle cx="560" cy="200" r="1"/><circle cx="30" cy="150" r="1"/></g>
+<!-- dalszy plan -->
+<path d="M0 330 L0 300 L40 300 L40 280 L90 280 L90 296 L130 296 L130 268 L150 268 L150 250 L170 250 L170 268 L210 268 L210 300 L260 300 L260 276 L300 276 L300 300 L360 300 L360 262 L380 262 L380 240 L396 240 L396 262 L420 262 L420 290 L470 290 L470 270 L520 270 L520 296 L560 296 L560 260 L600 260 L600 300 L640 300 L640 330Z" fill="#132328"/>
+<!-- kominy fabryczne -->
+<g fill="#1b3036"><path d="M84 330 L90 150 L102 150 L108 330Z"/><path d="M226 330 L231 176 L241 176 L246 330Z"/><path d="M452 330 L458 128 L470 128 L476 330Z"/></g>
+<g fill="#1b3036" opacity=".9"><rect x="86" y="160" width="20" height="4"/><rect x="456" y="140" width="22" height="4"/></g>
+<!-- bloki i fabryka -->
+<g fill="#16292e"><path d="M0 440V340h70v-24h46v24h40l30-20 30 20 30-20 30 20v100z"/><rect x="290" y="290" width="70" height="150"/><rect x="372" y="250" width="56" height="190"/><path d="M440 440V330l30-18 30 18 30-18 30 18 30-18 30 18v110z"/><rect x="600" y="300" width="40" height="140"/></g>
+<g fill="#f2c14e" opacity=".55"><rect x="300" y="304" width="6" height="8"/><rect x="318" y="304" width="6" height="8"/><rect x="336" y="320" width="6" height="8"/><rect x="300" y="352" width="6" height="8"/><rect x="336" y="368" width="6" height="8"/><rect x="384" y="266" width="6" height="8"/><rect x="408" y="282" width="6" height="8"/><rect x="384" y="314" width="6" height="8"/><rect x="396" y="346" width="6" height="8"/><rect x="408" y="378" width="6" height="8"/><rect x="20" y="360" width="8" height="10"/><rect x="96" y="372" width="8" height="10"/><rect x="470" y="360" width="8" height="10"/><rect x="560" y="372" width="8" height="10"/></g>
+<!-- maszty -->
+<g stroke="#93a7ad" stroke-width="2" fill="none"><path d="M96 150V96M325 290V214M400 250V150M610 300V236M520 330V280"/></g>
+<g stroke="#5c7880" stroke-width="1.2"><path d="M88 112l8-16 8 16M391 170l9-20 9 20"/></g>
+<!-- sieć -->
+<g stroke="#ff5a4e" stroke-width="1.6" fill="none" opacity=".85"><path class="flow" d="M96 96 L325 214"/><path class="flow" d="M325 214 L400 150"/><path class="flow" d="M400 150 L610 236"/><path class="flow" d="M400 150 L520 280"/><path class="flow" d="M325 214 L520 280"/></g>
+<g stroke="#5c7880" stroke-width="1" stroke-dasharray="2 5" fill="none"><path d="M96 96 L180 395"/><path d="M520 280 L560 400"/></g>
+<g fill="#ff5a4e"><circle cx="96" cy="96" r="6"/><circle cx="325" cy="214" r="6"/><circle cx="400" cy="150" r="7"/><circle cx="610" cy="236" r="6"/><circle cx="520" cy="280" r="5" fill="#f2c14e"/></g>
+<g fill="none" stroke="#ff5a4e" stroke-width="1.5"><circle class="pulse" cx="400" cy="150" r="14"/><circle class="pulse" cx="96" cy="96" r="12" style="animation-delay:.9s"/><circle class="pulse" cx="610" cy="236" r="12" style="animation-delay:1.7s"/></g>
+<!-- ludzie z radiami -->
+<g fill="#5ec8e5"><circle cx="180" cy="398" r="5"/><circle cx="560" cy="404" r="5"/></g>
+<g fill="#e6eef0" font-family="Inter,sans-serif" font-size="12"><text x="110" y="92">repeater na kominie</text><text x="412" y="140">maszt</text><text x="190" y="402" fill="#5ec8e5">companion</text><text x="530" y="300" fill="#f2c14e">room server</text></g>
+</svg>
+</div></section>
+<div class="wrap"><div class="kpis" aria-label="Sieć w liczbach">
+<div class="kpi hl"><b class="kAll">–</b><span>węzłów w regionie (30 dni)</span></div>
+<div class="kpi"><b id="kAct">–</b><span>widzianych w ostatniej dobie</span></div>
+<div class="kpi"><b id="kCov">–</b><span>powierzchni województwa w szacowanym zasięgu</span></div>
+<div class="kpi"><b id="kRel">–</b><span>pakietów przekazanych w 24 h</span></div>
+</div></div>
+
+<section class="sec" style="border:0"><div class="wrap">
+<h2>Od czego zacząć</h2>
+<p class="lead">Serwis zbiera w jednym miejscu to, czego potrzeba, by dołączyć do sieci: mapę zasięgu, wybór sprzętu, gotowe ustawienia i wiedzę o radiu LoRa.</p>
+<div class="grid3">
+<a class="card" href="#zasieg"><svg width="56" height="56" viewBox="0 0 56 56" aria-hidden="true"><path d="M10 14 22 8 34 14 46 8v34l-12 6-12-6-12 6z" fill="#172327" stroke="#5c7880" stroke-width="1.5"/><circle cx="24" cy="26" r="9" fill="#ff5a4e" fill-opacity=".25"/><circle cx="24" cy="26" r="3" fill="#ff5a4e"/><circle cx="36" cy="34" r="3" fill="#f2c14e"/></svg><h3>Zasięg sieci</h3><p>Mapa województwa z węzłami, szacowanym zasięgiem repeaterów i pełnym wykazem.</p><span class="go">Otwórz mapę →</span></a>
+<a class="card" href="#podstawy"><svg width="56" height="56" viewBox="0 0 56 56" aria-hidden="true"><rect x="16" y="8" width="24" height="40" rx="4" fill="#172327" stroke="#5ec8e5" stroke-width="1.5"/><rect x="20" y="14" width="16" height="20" rx="2" fill="#5ec8e5" fill-opacity=".25"/><path d="M40 14q6 6 0 12M44 10q10 10 0 20" fill="none" stroke="#93a7ad" stroke-width="1.5"/></svg><h3>Jak zacząć?</h3><p>Pierwsze radio w pięciu krokach, wybór płytki i konfiguracja nadajnika.</p><span class="go">Przewodnik →</span></a>
+<a class="card" href="#kalkulator"><svg width="56" height="56" viewBox="0 0 56 56" aria-hidden="true"><rect x="10" y="8" width="36" height="40" rx="5" fill="#172327" stroke="#f2c14e" stroke-width="1.5"/><rect x="15" y="13" width="26" height="9" rx="2" fill="#f2c14e" fill-opacity=".3"/><g fill="#93a7ad"><circle cx="19" cy="30" r="2.4"/><circle cx="28" cy="30" r="2.4"/><circle cx="37" cy="30" r="2.4"/><circle cx="19" cy="39" r="2.4"/><circle cx="28" cy="39" r="2.4"/></g><circle cx="37" cy="39" r="2.4" fill="#ff5a4e"/></svg><h3>Kalkulator SNR i baterii</h3><p>Budżet łącza, czas nadawania i czas pracy repeatera na akumulatorze lub panelu.</p><span class="go">Policz →</span></a>
+</div>
+</div></section>
+
+<section class="sec alt"><div class="wrap split">
+<div><h2>Najaktywniejsze repeatery ostatniej doby</h2><p class="lead">Liczba pakietów przekazanych w 24 godziny przez repeatery z województwa. To one niosą dziś największą część ruchu w regionie.</p><a class="btn ghost" href="#zasieg">Wszystkie węzły</a></div>
+<div class="bars" id="topBars"></div>
+</div></section>
+</div>
+
+<!-- ================= MESHCORE ================= -->
+<div class="view" data-view="meshcore">
+<section class="ph"><div class="wrap">
+<div><div class="crumb">Sieć</div><h1>Czym jest MeshCore</h1><p class="lead">MeshCore to otwarte oprogramowanie dla tanich radiomodułów LoRa, które zamienia je w samoorganizującą się sieć do przesyłania krótkich wiadomości. Działa bez internetu, bez sieci komórkowej i bez centralnego serwera.</p></div>
+<svg viewBox="0 0 420 220" aria-hidden="true"><g stroke="#24343a" stroke-width="1"><path d="M40 160 140 70 240 130 340 50 390 160 240 130 140 70"/><path d="M40 160 240 130"/></g>
+<g stroke="#ff5a4e" stroke-width="2.4" fill="none"><path class="flow" d="M40 160 140 70 240 130 340 50"/></g>
+<g fill="#ff5a4e"><circle cx="140" cy="70" r="9"/><circle cx="240" cy="130" r="9"/><circle cx="340" cy="50" r="9"/></g><circle cx="390" cy="160" r="9" fill="#ff5a4e" opacity=".4"/>
+<circle cx="40" cy="160" r="9" fill="#5ec8e5"/><g font-family="Inter,sans-serif" font-size="12" fill="#93a7ad"><text x="18" y="190">nadawca</text><text x="316" y="30">odbiorca</text></g></svg>
+</div></section>
+<section class="sec"><div class="wrap">
+<div class="grid3">
+<div class="card"><h3 style="margin-top:0">Bez infrastruktury</h3><p>Wiadomość przeskakuje od radia do radia. Wystarczy prąd w repeaterach; awaria internetu czy sieci komórkowej nie wyłącza łączności.</p></div>
+<div class="card"><h3 style="margin-top:0">Szyfrowanie</h3><p>Wiadomości prywatne są szyfrowane kluczami węzłów. Kanały grupowe mają własne klucze, a kanał publiczny jest otwarty dla wszystkich w zasięgu.</p></div>
+<div class="card"><h3 style="margin-top:0">Oszczędne radio</h3><p>Repeatery na płytkach nRF52 pobierają kilka miliamperów, więc pracują miesiącami na akumulatorze z małym panelem słonecznym.</p></div>
+</div>
+</div></section>
+<section class="sec alt"><div class="wrap split">
+<div class="prose">
+<h2 style="color:var(--ink)">Jak wiadomość znajduje drogę</h2>
+<p>Pierwsza wiadomość do nowego odbiorcy jest wysyłana <strong>zalewowo</strong>: każdy repeater, który ją usłyszy, nadaje ją raz dalej. Po drodze pakiet zbiera skrót identyfikatora każdego przekaźnika, przez który przeszedł.</p>
+<p>Gdy odbiorca odpowie, nadawca poznaje tę ścieżkę. Kolejne wiadomości idą już <strong>trasą bezpośrednią</strong>: przekazują je tylko repeatery z zapisanej listy, a reszta sieci milczy. Dzięki temu nawet gęsta sieć nie zapycha się własnym echem.</p>
+<p>Długość tego skrótu (1, 2 lub 3 bajty) to <strong>prefiks ID w ścieżce</strong>. Im dłuższy, tym mniejsza szansa, że dwa repeatery w regionie będą miały ten sam skrót.</p>
+</div>
+<svg viewBox="0 0 460 300" role="img" aria-label="Schemat: zalewowe wysłanie pierwszej wiadomości i trasa bezpośrednia dla kolejnych">
+<text x="10" y="22" fill="#e6eef0" font-family="Inter Tight,sans-serif" font-weight="700" font-size="15">1. Zalew: wszyscy przekazują</text>
+<g stroke="#ff5a4e" stroke-opacity=".5" stroke-width="1.6"><path d="M40 90 120 50M40 90 120 120M120 50 220 40M120 50 220 100M120 120 220 100M120 120 220 150M220 40 320 70M220 100 320 70M220 150 320 130M320 70 420 90M320 130 420 90"/></g>
+<g fill="#ff5a4e"><circle cx="120" cy="50" r="7"/><circle cx="120" cy="120" r="7"/><circle cx="220" cy="40" r="7"/><circle cx="220" cy="100" r="7"/><circle cx="220" cy="150" r="7"/><circle cx="320" cy="70" r="7"/><circle cx="320" cy="130" r="7"/></g>
+<circle cx="40" cy="90" r="8" fill="#5ec8e5"/><circle cx="420" cy="90" r="8" fill="#5ec8e5"/>
+<text x="10" y="196" fill="#e6eef0" font-family="Inter Tight,sans-serif" font-weight="700" font-size="15">2. Trasa bezpośrednia: tylko ścieżka</text>
+<g stroke="#24343a" stroke-width="1.4"><path d="M40 250 120 210M120 280 220 260M220 200 320 230M220 310 320 290"/></g>
+<path d="M40 250 120 280 220 260 320 230 420 250" stroke="#ff5a4e" stroke-width="2.6" fill="none" class="flow"/>
+<g fill="#3a4d52"><circle cx="120" cy="210" r="7"/><circle cx="220" cy="200" r="7"/><circle cx="220" cy="310" r="0"/><circle cx="320" cy="290" r="7"/></g>
+<g fill="#ff5a4e"><circle cx="120" cy="280" r="7"/><circle cx="220" cy="260" r="7"/><circle cx="320" cy="230" r="7"/></g>
+<circle cx="40" cy="250" r="8" fill="#5ec8e5"/><circle cx="420" cy="250" r="8" fill="#5ec8e5"/>
+</svg>
+</div></section>
+<section class="sec"><div class="wrap">
+<h2>Trzy główne role urządzeń</h2>
+<p class="lead">Każde radio pracuje w jednej z ról. Od roli zależy, czy urządzenie tylko obsługuje Twoje wiadomości, czy także przekazuje cudze.</p>
+<div class="grid3" id="rolesA"></div>
+<p style="margin-top:24px"><a class="btn ghost" href="#zasieg">Zobacz, gdzie działają w regionie</a></p>
+</div></section>
+</div>
+
+<!-- ================= ZASIĘG ================= -->
+<style>
+.radio{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:40px;align-items:start}
+.params{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:14px;overflow:hidden;margin:0}
+.params div{background:var(--bg);padding:18px 20px}
+.params dt{color:var(--mut);font-size:14px}.params dd{margin:4px 0 0;font:700 24px/1.1 "Inter Tight",sans-serif}
+.params small{display:block;color:var(--mut);font:13px Inter,sans-serif;margin-top:4px}
+.msg{color:var(--ok);font-size:14px;margin-left:10px}
+.mapbox{position:relative;background:#081012;border:1px solid var(--line);border-radius:16px;overflow:hidden;height:min(72vh,680px);min-height:440px;touch-action:none}
+#map{width:100%;height:100%;display:block;cursor:grab}#map.drag{cursor:grabbing}
+.tools{position:absolute;top:14px;left:14px;display:flex;flex-direction:column;gap:6px}
+.tools button{width:44px;height:44px;border-radius:10px;background:var(--s2);border:1px solid var(--line);font-size:20px}
+.panel{position:absolute;top:14px;right:14px;width:256px;background:rgba(17,26,29,.95);border:1px solid var(--line);border-radius:12px;padding:14px 16px;font-size:14px}
+.panel h3{font-size:15px;margin:0 0 8px}
+.panel label{display:flex;align-items:center;gap:10px;min-height:34px;cursor:pointer}
+.panel input{accent-color:var(--acc);width:18px;height:18px}
+select,.inp{min-height:44px;font:inherit;font-size:16px;background:var(--s2);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:0 10px;width:100%}
+.panel select{min-height:40px;margin-top:4px}
+.panel hr{border:0;border-top:1px solid var(--line);margin:10px 0}
+.tip{position:absolute;pointer-events:none;background:#0b1113;border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:13px;max-width:270px;display:none;box-shadow:0 8px 30px rgba(0,0,0,.5)}
+.tip b{display:block;font-size:14px;margin-bottom:2px}
+.note{font-size:13px;color:var(--mut);margin-top:12px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap}
+.tabs button{min-height:44px;padding:0 16px;border-radius:10px;background:var(--s1);border:1px solid var(--line);font-size:15px}
+.tabs button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.search{min-height:44px;font-size:16px;background:var(--s1);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:0 14px;width:min(320px,100%);margin-left:auto}
+.bar{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-bottom:10px}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{text-align:left;color:var(--mut);font-weight:500;font-size:13px;padding:12px 10px;border-bottom:1px solid var(--line)}
+td{padding:12px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+#rows tr{cursor:pointer}#rows tr:hover{background:var(--s1)}
+td.nm{font-weight:600}td .k{display:block;color:var(--mut);font:12px ui-monospace,monospace;font-weight:400}
+.tag{display:inline-flex;align-items:center;gap:6px;font-size:14px;white-space:nowrap}
+.ch{color:var(--txt);font-size:14px}.ch span{white-space:nowrap}.on2{color:var(--ok)}
+@media(max-width:860px){.radio{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:700px){.panel{position:static;width:auto;border-radius:0;border-width:1px 0 0}.mapbox{height:auto}#map{height:420px}}
+</style>
+<div class="view" data-view="zasieg">
+<section class="ph"><div class="wrap">
+<div><div class="crumb">Sieć</div><h1>Zasięg sieci w województwie łódzkim</h1><p class="lead">Wykaz <b class="kAll">–</b> rzeczywistych węzłów z pozycją w granicach województwa, które analizator CoreScope widział w ostatnich 30 dniach, oraz mapa ich szacowanego zasięgu.</p>
+<div class="cta" style="margin-top:22px"><a class="btn" href="https://analyzer.marwoj.net/lcj#/live">Zobacz telemetrię na żywo</a><button class="btn ghost" type="button" data-scroll="mapaS">Przejdź do mapy</button></div></div>
+<svg id="miniMap" viewBox="0 0 10 10" aria-hidden="true"></svg>
+</div></section>
+
+<section class="sec"><div class="wrap">
+<h2>Trzy główne role urządzeń</h2>
+<p class="lead">Liczby pokazują, ile urządzeń każdej roli działa dziś w regionie.</p>
+<div class="grid3" id="rolesB"></div>
+</div></section>
+
+<section class="sec alt"><div class="wrap radio">
+<div>
+<h2>Ustawienia radia SF8</h2>
+<p class="lead">Wszystkie węzły w regionie pracują na wspólnym, ogólnopolskim profilu. Radio ustawione inaczej nie usłyszy reszty sieci.</p>
+<button class="btn" type="button" data-copy="MeshCore Łódzkie: 869.618 MHz, SF8, BW 62.5 kHz, CR8">Kopiuj ustawienia</button><span class="msg" role="status"></span>
+</div>
+<dl class="params">
+<div><dt>Częstotliwość</dt><dd>869.618 MHz</dd><small>pasmo EU 868, bez licencji</small></div>
+<div><dt>Spreading factor</dt><dd>SF8</dd><small>kompromis zasięgu i przepustowości</small></div>
+<div><dt>Szerokość pasma</dt><dd>62.5 kHz</dd><small>wąskie pasmo, lepsza czułość</small></div>
+<div><dt>Coding rate</dt><dd>CR8</dd><small>4/8, najsilniejsza korekcja błędów</small></div>
+<div style="grid-column:1/-1"><dt>Prefiks ID w ścieżce</dt><dd class="hsMain">2 bajty</dd><small class="hsNote">na podstawie deklaracji węzłów w regionie</small></div>
+</dl>
+</div></section>
+
+<section class="sec" id="mapaS"><div class="wrap">
+<h2>Województwo łódzkie: aktywny klaster sieci</h2>
+<p class="lead">Najgęstsza siatka repeaterów obejmuje Łódź z Pabianicami, Zgierzem i Aleksandrowem oraz pas Łask–Zduńska Wola–Sieradz. Przewiń lub użyj przycisków, aby powiększyć mapę, a najedź na punkt, by zobaczyć szczegóły.</p>
+<div class="mapbox" id="mapbox">
+<svg id="map" role="img" aria-label="Mapa węzłów MeshCore w województwie łódzkim"></svg>
+<div class="tools"><button id="zin" aria-label="Powiększ" type="button">+</button><button id="zout" aria-label="Pomniejsz" type="button">−</button><button id="zreset" aria-label="Widok całego województwa" type="button" style="font-size:15px">⤢</button></div>
+<div class="panel">
+<h3>Warstwy</h3>
+<label><input type="checkbox" id="lCov" checked> Szacowany zasięg repeaterów</label>
+<label><input type="checkbox" data-r="R" checked><span class="dot" style="background:var(--rep)"></span>Repeatery <span class="mut cR"></span></label>
+<label><input type="checkbox" data-r="S" checked><span class="dot" style="background:var(--room)"></span>Room serwery <span class="mut cS"></span></label>
+<label><input type="checkbox" data-r="C" checked><span class="dot" style="background:var(--comp)"></span>Companiony <span class="mut cC"></span></label>
+<label><input type="checkbox" id="lLab" checked> Nazwy miast</label>
+<hr>
+<label for="age" style="min-height:auto">Ostatnio widziane</label>
+<select id="age"><option value="720">w ciągu 30 dni</option><option value="168">w ciągu 7 dni</option><option value="24">w ciągu 24 godzin</option></select>
+<hr>
+<label for="rad" style="min-height:auto">Promień zasięgu repeatera: <b id="radv" style="margin-left:4px">6 km</b></label>
+<input type="range" id="rad" min="2" max="15" step="1" value="6" style="width:100%;height:34px">
+</div>
+<div class="tip" id="tip"></div>
+</div>
+<p class="note">Zasięg to szacunek: okrąg o zadanym promieniu wokół każdego repeatera, bez uwzględnienia terenu i wysokości anten. Z wysokich masztów rzeczywisty zasięg bywa wyraźnie większy. Pokrycie województwa przy tym promieniu: <b id="covNow">–</b>.</p>
+</div></section>
+
+<section class="sec alt" id="wezlyS"><div class="wrap">
+<h2>Wykaz przykładowych węzłów w regionie</h2>
+<p class="lead">Kliknij wiersz, aby pokazać węzeł na mapie.</p>
+<div class="bar"><div class="tabs" id="tabs"></div><input class="search" id="q" type="search" placeholder="Szukaj nazwy lub miejscowości" aria-label="Szukaj węzła"></div>
+<div class="scroll"><table class="stack"><thead><tr><th>Węzeł</th><th>Lokalizacja</th><th>Typ</th><th>Charakterystyka</th></tr></thead><tbody id="rows"></tbody></table></div>
+<p style="margin-top:16px"><button class="btn ghost" id="moreBtn" type="button">Pokaż wszystkie</button></p>
+<p class="note">Węzły bez pozycji GPS nie są uwzględnione.</p>
+</div></section>
+</div>
+
+<!-- ================= PODSTAWY ================= -->
+<style>
+.steps{display:grid;gap:14px;counter-reset:s}
+.step{display:grid;grid-template-columns:120px minmax(0,1fr);gap:24px;align-items:center;background:var(--s1);border:1px solid var(--line);border-radius:14px;padding:20px 24px}
+.step svg{width:120px;height:90px}
+.step h3{font-size:20px;margin-bottom:6px}.step h3::before{counter-increment:s;content:counter(s);display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--acc);color:#1a0705;font-size:15px;margin-right:10px;vertical-align:2px}
+.step p{color:var(--txt);margin:0}
+@media(max-width:600px){.step{grid-template-columns:minmax(0,1fr)}.step svg{width:96px;height:72px}}
+</style>
+<div class="view" data-view="podstawy">
+<section class="ph"><div class="wrap">
+<div><div class="crumb">Jak zacząć?</div><h1>Podstawy: pierwsze radio w pięciu krokach</h1><p class="lead">Do odbierania i wysyłania wiadomości wystarczy jedno radio w roli companion i telefon. Całość zajmuje kilkanaście minut, a firmware wgrywa się z przeglądarki.</p></div>
+<svg viewBox="0 0 420 220" aria-hidden="true"><rect x="60" y="40" width="110" height="160" rx="16" fill="#172327" stroke="#5c7880" stroke-width="2"/><rect x="74" y="58" width="82" height="110" rx="6" fill="#0b1113"/><g fill="#5ec8e5"><rect x="82" y="68" width="50" height="12" rx="6"/><rect x="96" y="88" width="52" height="12" rx="6" fill="#ff5a4e"/><rect x="82" y="108" width="40" height="12" rx="6"/></g>
+<path d="M175 120h60" stroke="#5ec8e5" stroke-width="2" stroke-dasharray="4 5" class="flow"/><text x="182" y="110" fill="#93a7ad" font-family="Inter,sans-serif" font-size="12">Bluetooth</text>
+<rect x="240" y="90" width="120" height="64" rx="8" fill="#14262a" stroke="#ff5a4e" stroke-width="2"/><rect x="254" y="104" width="40" height="22" rx="3" fill="#0b1113"/><circle cx="330" cy="122" r="6" fill="#ff5a4e"/><path d="M350 90V36" stroke="#93a7ad" stroke-width="3"/><circle cx="350" cy="32" r="4" fill="#93a7ad"/>
+<g fill="none" stroke="#ff5a4e" stroke-width="1.5"><path d="M366 40q10 10 0 22M374 32q18 18 0 38"/></g></svg>
+</div></section>
+<section class="sec"><div class="wrap">
+<div class="steps">
+<div class="step"><svg viewBox="0 0 120 90" aria-hidden="true"><rect x="18" y="26" width="84" height="44" rx="6" fill="#14262a" stroke="#ff5a4e" stroke-width="2"/><rect x="28" y="36" width="28" height="18" rx="2" fill="#0b1113"/><circle cx="84" cy="48" r="6" fill="#ff5a4e"/><path d="M94 26V6" stroke="#93a7ad" stroke-width="3"/></svg><div><h3>Wybierz radio</h3><p>Na start najlepiej sprawdza się gotowa płytka z modułem SX1262 na pasmo 868 MHz i akumulatorem, na przykład Heltec V3, Heltec T114 albo Seeed T1000-E. Porównanie znajdziesz w <a href="#sprzet">wyborze sprzętu</a>.</p></div></div>
+<div class="step"><svg viewBox="0 0 120 90" aria-hidden="true"><rect x="10" y="12" width="100" height="64" rx="6" fill="#172327" stroke="#5c7880" stroke-width="2"/><rect x="10" y="12" width="100" height="12" rx="6" fill="#24343a"/><rect x="24" y="44" width="72" height="8" rx="4" fill="#0b1113"/><rect x="24" y="44" width="48" height="8" rx="4" fill="#ff5a4e"/></svg><div><h3>Wgraj firmware Companion</h3><p>Podłącz płytkę kablem USB, otwórz <a href="https://meshcore.io/flasher">meshcore.io/flasher</a> w przeglądarce Chrome lub Edge, wybierz swoją płytkę i wariant <b>Companion (Bluetooth)</b>.</p></div></div>
+<div class="step"><svg viewBox="0 0 120 90" aria-hidden="true"><rect x="40" y="6" width="40" height="78" rx="8" fill="#172327" stroke="#5ec8e5" stroke-width="2"/><rect x="46" y="16" width="28" height="52" rx="3" fill="#0b1113"/><circle cx="60" cy="42" r="10" fill="#5ec8e5" fill-opacity=".3"/><path d="M56 38l8 8-8 0" fill="none" stroke="#5ec8e5" stroke-width="2"/></svg><div><h3>Zainstaluj aplikację</h3><p>Aplikacja MeshCore jest dostępna na Androida, iOS i komputery, a także w przeglądarce pod adresem <a href="https://app.meshcore.nz">app.meshcore.nz</a>. Połącz się z radiem przez Bluetooth i nadaj sobie nazwę.</p></div></div>
+<div class="step"><svg viewBox="0 0 120 90" aria-hidden="true"><g stroke="#93a7ad" stroke-width="2"><path d="M20 24h80M20 46h80M20 68h80"/></g><g fill="#ff5a4e"><circle cx="70" cy="24" r="7"/><circle cx="40" cy="46" r="7"/><circle cx="86" cy="68" r="7"/></g></svg><div><h3>Ustaw parametry radia</h3><p>W ustawieniach radia wpisz profil regionu: <b>869.618 MHz, SF8, 62.5 kHz, CR8</b>. Bez tego radio nie usłyszy repeaterów. Parametry można skopiować na stronie <a href="#zasieg">zasięgu sieci</a>.</p></div></div>
+<div class="step"><svg viewBox="0 0 120 90" aria-hidden="true"><path d="M14 18h70a10 10 0 0 1 10 10v24a10 10 0 0 1-10 10H40l-14 12V62H14a10 10 0 0 1-10-10V28a10 10 0 0 1 10-10z" fill="#172327" stroke="#ff5a4e" stroke-width="2"/><g fill="#93a7ad"><rect x="16" y="30" width="56" height="6" rx="3"/><rect x="16" y="42" width="40" height="6" rx="3"/></g><circle cx="102" cy="22" r="8" fill="#5fd39a"/></svg><div><h3>Wyślij advert i przywitaj się</h3><p>Wyślij ogłoszenie (advert), aby inne węzły Cię zobaczyły, i napisz na kanale publicznym. Jeśli nikt nie odpowiada, wyjdź z radiem wyżej lub bliżej okna i sprawdź, czy w pobliżu jest repeater na mapie.</p></div></div>
+</div>
+<div class="callout" style="margin-top:24px"><b>Chcesz pomóc sieci?</b> Najwięcej daje dobrze postawiony repeater: wysoko, z zewnętrzną anteną i stałym zasilaniem lub panelem. Zobacz <a href="#konfiguracja">konfigurację nadajnika</a>.</div>
+</div></section>
+</div>
+
+<!-- ================= SPRZĘT ================= -->
+<style>
+.dev{display:grid;grid-template-rows:auto 1fr;background:var(--s1);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.dev .pic{background:#0d171a;border-bottom:1px solid var(--line);display:grid;place-items:center;padding:18px}
+.dev .pic svg{width:100%;max-width:220px;height:120px}
+.dev .bd{padding:20px 22px}.dev h3{font-size:19px;margin-bottom:8px}
+.dev ul{list-style:none;padding:0;margin:0 0 12px;display:grid;gap:4px;font-size:14px;color:var(--txt)}
+.chips{display:flex;gap:6px;flex-wrap:wrap}.chips span{font-size:13px;padding:3px 10px;border-radius:20px;background:var(--s2);color:var(--txt)}
+</style>
+<div class="view" data-view="sprzet">
+<section class="ph"><div class="wrap">
+<div><div class="crumb">Jak zacząć?</div><h1>Wybór sprzętu</h1><p class="lead">Każde radio MeshCore to mikrokontroler z modułem LoRa. Najważniejsze są trzy decyzje: układ (ESP32 czy nRF52), wersja na pasmo 868 MHz i dobra antena.</p></div>
+<svg viewBox="0 0 420 220" aria-hidden="true"><rect x="40" y="70" width="200" height="110" rx="10" fill="#14262a" stroke="#5c7880" stroke-width="2"/><rect x="60" y="90" width="64" height="40" rx="4" fill="#0b1113"/><rect x="140" y="96" width="44" height="44" rx="4" fill="#24343a"/><text x="146" y="124" fill="#93a7ad" font-family="ui-monospace,monospace" font-size="10">SX1262</text><g fill="#5c7880"><rect x="56" y="160" width="8" height="12"/><rect x="72" y="160" width="8" height="12"/><rect x="88" y="160" width="8" height="12"/><rect x="104" y="160" width="8" height="12"/></g><rect x="200" y="150" width="30" height="20" rx="3" fill="#5c7880"/>
+<path d="M240 120h50" stroke="#f2c14e" stroke-width="4"/><rect x="290" y="112" width="16" height="16" fill="#f2c14e"/><path d="M298 112V24" stroke="#e6eef0" stroke-width="6" stroke-linecap="round"/><g fill="none" stroke="#ff5a4e" stroke-width="1.6"><path d="M316 40q12 14 0 30M328 30q22 24 0 50M340 20q32 34 0 70"/></g><text x="250" y="150" fill="#93a7ad" font-family="Inter,sans-serif" font-size="12">kabel + antena 868</text></svg>
+</div></section>
+<section class="sec"><div class="wrap">
+<h2>Popularne płytki</h2>
+<p class="lead">Wszystkie poniższe są obsługiwane przez oficjalny flasher. Kupując, wybieraj wariant <b>868 MHz</b>; wersje 433 lub 915 MHz nie zadziałają w naszej sieci.</p>
+<div class="grid3" id="devs"></div>
+</div></section>
+<section class="sec alt"><div class="wrap split">
+<div class="prose">
+<h2 style="color:var(--ink)">ESP32 czy nRF52?</h2>
+<p><strong>ESP32</strong> (np. Heltec V3) jest tani, ma Wi‑Fi i dobrze sprawdza się jako companion przy biurku lub repeater z zasilaniem sieciowym. Pobiera jednak kilkadziesiąt miliamperów nawet w spoczynku.</p>
+<p><strong>nRF52840</strong> (RAK4631, Heltec T114, Seeed T1000-E, XIAO nRF52840) pobiera kilka razy mniej prądu. To pierwszy wybór na repeater solarny i na kieszonkowy companion, który ma działać kilka dni.</p>
+<h3>Antena ważniejsza niż moc</h3>
+<p>Fabryczne anteny „gumowe” są kompromisem. Na repeater wybierz zewnętrzną antenę dookólną 868 MHz o zysku 3–6 dBi, krótki kabel niskostratny i złącze N. Każde 3 dB strat w kablu to połowa mocy.</p>
+</div>
+<svg viewBox="0 0 440 280" role="img" aria-label="Wykres: orientacyjny pobór prądu w nasłuchu ESP32 i nRF52"><text x="0" y="20" fill="#e6eef0" font-family="Inter Tight,sans-serif" font-weight="700" font-size="16">Orientacyjny pobór prądu w nasłuchu</text>
+<text x="0" y="72" fill="#c4d2d6" font-family="Inter,sans-serif" font-size="14">ESP32-S3 + SX1262</text><rect x="0" y="82" width="400" height="26" rx="6" fill="#ff5a4e"/><text x="408" y="100" fill="#e6eef0" font-family="Inter,sans-serif" font-size="14" text-anchor="end" dx="-12">~40 mA</text>
+<text x="0" y="148" fill="#c4d2d6" font-family="Inter,sans-serif" font-size="14">nRF52840 + SX1262</text><rect x="0" y="158" width="80" height="26" rx="6" fill="#5fd39a"/><text x="90" y="176" fill="#e6eef0" font-family="Inter,sans-serif" font-size="14">~8 mA</text>
+<text x="0" y="230" fill="#93a7ad" font-family="Inter,sans-serif" font-size="13">Wartości poglądowe; zależą od płytki, ekranu i wersji firmware.</text>
+<text x="0" y="250" fill="#93a7ad" font-family="Inter,sans-serif" font-size="13">Policz własny wariant w kalkulatorze baterii.</text></svg>
+</div></section>
+</div>
+
+<!-- ================= KONFIGURACJA ================= -->
+<div class="view" data-view="konfiguracja">
+<section class="ph"><div class="wrap">
+<div><div class="crumb">Jak zacząć?</div><h1>Konfiguracja nadajnika</h1><p class="lead">Companion ustawiasz w aplikacji. Repeater i room server konfiguruje się komendami: przez USB w narzędziu konfiguracyjnym lub zdalnie przez sieć, z poziomu aplikacji.</p></div>
+<svg viewBox="0 0 420 220" aria-hidden="true"><rect x="30" y="40" width="250" height="150" rx="10" fill="#070c0d" stroke="#24343a" stroke-width="2"/><rect x="30" y="40" width="250" height="20" rx="10" fill="#172327"/><g fill="#ff5a4e"><circle cx="46" cy="50" r="4"/></g><g font-family="ui-monospace,monospace" font-size="12"><text x="44" y="84" fill="#93a7ad">&gt; <tspan fill="#e6eef0">set radio 869.618,62.5,8,8</tspan></text><text x="44" y="104" fill="#5fd39a">OK</text><text x="44" y="126" fill="#93a7ad">&gt; <tspan fill="#e6eef0">set path.hash.mode 1</tspan></text><text x="44" y="146" fill="#5fd39a">OK</text><text x="44" y="168" fill="#93a7ad">&gt; <tspan fill="#e6eef0">advert</tspan></text></g>
+<path d="M280 120h40" stroke="#5c7880" stroke-width="3"/><rect x="320" y="96" width="70" height="48" rx="6" fill="#14262a" stroke="#ff5a4e" stroke-width="2"/><path d="M380 96V40" stroke="#93a7ad" stroke-width="3"/></svg>
+</div></section>
+<section class="sec"><div class="wrap split" style="align-items:start">
+<div class="prose">
+<h2 style="color:var(--ink)">Companion: ustawienia w aplikacji</h2>
+<ol>
+<li>Połącz aplikację z radiem przez Bluetooth.</li>
+<li>W ustawieniach wpisz nazwę widoczną dla innych. Dobrą praktyką jest znak krótkofalarski lub rozpoznawalny pseudonim i miejscowość.</li>
+<li>W sekcji radia ustaw: <strong>869.618 MHz, BW 62.5 kHz, SF8, CR8</strong>, zapisz i poczekaj na restart radia.</li>
+<li>Opcjonalnie udostępnij pozycję, żeby pojawić się na mapie. Możesz podać ją z dokładnością do okolicy, a nie adresu.</li>
+<li>Wyślij advert i sprawdź listę kontaktów: po chwili zobaczysz repeatery w zasięgu.</li>
+</ol>
+</div>
+<div class="prose">
+<h2 style="color:var(--ink)">Repeater: komendy startowe</h2>
+<p>Po wgraniu firmware <strong>Repeater</strong> połącz się przez USB z narzędziem konfiguracyjnym (w przeglądarce) lub terminalem 115200 bodów i wpisz kolejno:</p>
+<div class="code" id="cfg"><button class="cp" type="button" data-copyfrom="cfg">Kopiuj</button><span class="c"># nazwa i pozycja (stopnie dziesiętne)</span>
+set name PL/LD/RPT Twoja-Lokalizacja
+set lat 51.7592
+set lon 19.4560
+<span class="c"># profil radiowy regionu, potem reboot</span>
+set radio 869.618,62.5,8,8
+<span class="c"># moc nadajnika w dBm (1–22), patrz limit ERP</span>
+set tx 22
+<span class="c"># 2-bajtowy prefiks ID w ścieżce</span>
+set path.hash.mode 1
+<span class="c"># własne hasło administratora</span>
+password TwojeTajneHaslo
+reboot
+advert</div>
+<p>Sprawdzenie: <code>get radio</code> powinno zwrócić <code>869.618,62.5,8,8</code>. Pełna lista komend jest w <a href="https://docs.meshcore.io/cli_commands">dokumentacji MeshCore</a>.</p>
+</div>
+</div></section>
+<section class="sec alt"><div class="wrap split">
+<svg viewBox="0 0 520 280" role="img" aria-label="Schemat: dwa maszty i strefa Fresnela, którą powinny omijać przeszkody">
+<rect width="520" height="280" fill="#0d171a" rx="12"/>
+<path d="M0 250 Q120 230 200 244 T380 236 T520 246 V280 H0Z" fill="#172327"/>
+<g fill="#1f3338"><path d="M220 244 l18-60 18 60z"/><path d="M250 244 l14-44 14 44z"/><rect x="300" y="200" width="40" height="44"/></g>
+<path d="M60 250V70M460 250V90" stroke="#93a7ad" stroke-width="4"/>
+<ellipse cx="260" cy="80" rx="200" ry="44" fill="#ff5a4e" fill-opacity=".12" stroke="#ff5a4e" stroke-dasharray="5 5"/>
+<path d="M60 70 L460 90" stroke="#ff5a4e" stroke-width="2"/>
+<g fill="#ff5a4e"><circle cx="60" cy="70" r="7"/><circle cx="460" cy="90" r="7"/></g>
+<g font-family="Inter,sans-serif" font-size="13" fill="#c4d2d6"><text x="190" y="30">pierwsza strefa Fresnela</text><text x="300" y="190">przeszkody poniżej strefy</text><text x="70" y="140">maszt A</text><text x="390" y="150">maszt B</text></g>
+</svg>
+<div class="prose">
+<h2 style="color:var(--ink)">Montaż: wysokość ponad wszystko</h2>
+<p>Fale 868 MHz rozchodzą się prawie optycznie. Dla łącza między masztami liczy się nie tylko linia wzroku, ale też <strong>pierwsza strefa Fresnela</strong>: elipsa wokół tej linii, którą powinny omijać dachy, drzewa i wzniesienia. Na 10 km jej promień w środku wynosi około 29 m.</p>
+<ul>
+<li>Antena możliwie wysoko i z dala od metalowych elementów.</li>
+<li>Kabel jak najkrótszy; elektronikę w szczelnej obudowie umieść przy antenie.</li>
+<li>Repeater solarny: płytka nRF52, akumulator z zapasem na zimę, panel skierowany na południe.</li>
+</ul>
+<div class="callout"><b>Przepisy:</b> w podpaśmie 869,40–869,65 MHz obowiązuje limit mocy 500 mW ERP (27 dBm) i 10% czasu nadawania. Przy mocy 22 dBm i antenie do ok. 7 dBi z kablem zmieścisz się w limicie; sprawdź to w <a href="#kalkulator">kalkulatorze</a>.</div>
+</div>
+</div></section>
+</div>
+
+<!-- ================= BAZA ================= -->
+<div class="view" data-view="baza">
+<section class="ph"><div class="wrap">
+<div><div class="crumb">Baza wiedzy</div><h1>Wszystkie materiały</h1><p class="lead">Teoria radia LoRa, przepisy dla pasma 868 MHz, poradniki krok po kroku i kalkulator do planowania łączy i zasilania.</p></div>
+<svg viewBox="0 0 420 220" aria-hidden="true"><g transform="translate(70 40)"><rect width="90" height="130" rx="6" fill="#172327" stroke="#5c7880" stroke-width="2"/><rect x="30" y="-10" width="90" height="130" rx="6" fill="#14262a" stroke="#ff5a4e" stroke-width="2"/><g fill="#93a7ad"><rect x="44" y="10" width="60" height="6" rx="3"/><rect x="44" y="26" width="44" height="6" rx="3"/><rect x="44" y="42" width="54" height="6" rx="3"/></g><path d="M44 96 64 70 80 84 104 56" fill="none" stroke="#ff5a4e" stroke-width="2.4"/></g><g transform="translate(250 60)"><rect width="100" height="120" rx="10" fill="#172327" stroke="#f2c14e" stroke-width="2"/><rect x="12" y="12" width="76" height="24" rx="4" fill="#0b1113"/><text x="80" y="30" text-anchor="end" fill="#f2c14e" font-family="ui-monospace,monospace" font-size="13">-118 dBm</text><g fill="#5c7880"><circle cx="26" cy="56" r="7"/><circle cx="50" cy="56" r="7"/><circle cx="74" cy="56" r="7"/><circle cx="26" cy="80" r="7"/><circle cx="50" cy="80" r="7"/><circle cx="74" cy="80" r="7" fill="#ff5a4e"/><circle cx="26" cy="104" r="7"/><circle cx="50" cy="104" r="7"/><circle cx="74" cy="104" r="7"/></g></g></svg>
+</div></section>
+<section class="sec"><div class="wrap grid3">
+<a class="card" href="#teoria"><h3 style="margin-top:0">Teoria i normy</h3><p>Modulacja LoRa, spreading factor i czas nadawania, budżet łącza, strefa Fresnela, limity mocy i czasu nadawania w pasmie 868 MHz.</p><span class="go">Czytaj →</span></a>
+<a class="card" href="#poradniki"><h3 style="margin-top:0">Poradniki krok po kroku</h3><p>Wgranie firmware, pierwszy repeater, zdalne zarządzanie, repeater solarny i sprawdzanie zasięgu w terenie.</p><span class="go">Czytaj →</span></a>
+<a class="card" href="#kalkulator"><h3 style="margin-top:0">Kalkulator SNR i baterii</h3><p>Policz zapas łącza i spodziewany SNR, czas nadawania pakietu oraz czas pracy repeatera na akumulatorze i panelu.</p><span class="go">Otwórz →</span></a>
+<a class="card" href="#podstawy"><h3 style="margin-top:0">Podstawy</h3><p>Pierwsze radio w pięciu krokach.</p><span class="go">Czytaj →</span></a>
+<a class="card" href="#sprzet"><h3 style="margin-top:0">Wybór sprzętu</h3><p>Płytki, układy, anteny i zasilanie.</p><span class="go">Czytaj →</span></a>
+<a class="card" href="#konfiguracja"><h3 style="margin-top:0">Konfiguracja nadajnika</h3><p>Ustawienia companion i komendy repeatera.</p><span class="go">Czytaj →</span></a>
+</div></section>
+</div>
+
+<!-- ================= TEORIA ================= -->
+<div class="view" data-view="teoria">
+<section class="ph"><div class="wrap">
+<div><div class="crumb">Baza wiedzy</div><h1>Teoria i normy</h1><p class="lead">Dlaczego sieć działa na SF8 i 62.5 kHz, ile trwa wysłanie wiadomości i co mówią przepisy o paśmie 868 MHz.</p></div>
+<svg viewBox="0 0 420 220" aria-hidden="true"><g stroke="#24343a"><path d="M20 110h380"/></g><path id="chirp" fill="none" stroke="#ff5a4e" stroke-width="2"/><text x="20" y="200" fill="#93a7ad" font-family="Inter,sans-serif" font-size="12">chirp LoRa: częstotliwość rośnie w czasie trwania symbolu</text></svg>
+</div></section>
+<section class="sec"><div class="wrap split" style="align-items:start">
+<div class="prose">
+<h2 style="color:var(--ink)">LoRa w pigułce</h2>
+<p>LoRa koduje dane w „ćwierkach” (chirpach): sygnał przesuwa się w częstotliwości przez całą szerokość pasma. Odbiornik potrafi go wyłowić nawet <strong>poniżej poziomu szumu</strong>, dlatego zasięgi rzędu kilkunastu i kilkudziesięciu kilometrów są możliwe przy mocy ułamka wata.</p>
+<h3>Spreading factor (SF)</h3>
+<p>Każdy krok SF w górę podwaja czas symbolu. Daje to ok. 2,5 dB lepszą czułość, ale dwukrotnie dłuższe nadawanie, więcej kolizji i większe zużycie energii. SF8 to kompromis dla gęstej sieci miejskiej z dalekimi łączami między masztami.</p>
+<h3>Szerokość pasma (BW)</h3>
+<p>Węższe pasmo to mniej szumu w odbiorniku: 62.5 kHz daje o 3 dB lepszą czułość niż 125 kHz, kosztem dłuższego nadawania.</p>
+<h3>Coding rate (CR)</h3>
+<p>CR8 (4/8) dodaje najwięcej bitów korekcji błędów. Pakiet jest dłuższy, ale lepiej znosi zakłócenia i zaniki.</p>
+</div>
+<div>
+<h3 style="font-size:20px;margin-bottom:6px">Czas nadawania wiadomości 60 bajtów, BW 62.5 kHz, CR8</h3>
+<p class="mut" style="font-size:14px">Wyliczone wzorem Semtech dla preambuły 8 symboli i jawnego nagłówka.</p>
+<div class="bars" id="sfBars"></div>
+<table style="margin-top:28px"><thead><tr><th>SF</th><th>Czułość (ok.)</th><th>Próg SNR</th></tr></thead><tbody id="sfTab"></tbody></table>
+</div>
+</div></section>
+<section class="sec alt"><div class="wrap grid2">
+<div class="prose"><h2 style="color:var(--ink)">Budżet łącza</h2>
+<p>Łącze działa, gdy moc odebrana jest wyższa od czułości odbiornika. Moc odebrana to:</p>
+<div class="code">P_rx = P_tx + G_tx − L_tx − FSPL + G_rx − L_rx − L_teren
+FSPL [dB] = 32,44 + 20·log10(d [km]) + 20·log10(f [MHz])</div>
+<p>Na 869 MHz tłumienie wolnej przestrzeni wynosi ok. 91 dB na 1 km i rośnie o 6 dB przy każdym podwojeniu odległości. W mieście i lesie dochodzi kilkanaście do kilkudziesięciu dB strat terenowych.</p></div>
+<div class="prose"><h2 style="color:var(--ink)">Przepisy dla 868 MHz</h2>
+<p>Sieć korzysta z pasma dla urządzeń bliskiego zasięgu, bez pozwoleń radiowych. W podpaśmie <strong>869,40–869,65 MHz</strong> obowiązują:</p>
+<ul><li>moc do <strong>500 mW ERP</strong> (27 dBm ERP, czyli ok. 29,15 dBm EIRP),</li><li>cykl pracy nadajnika do <strong>10%</strong> czasu.</li></ul>
+<p>ERP liczy się z mocy nadajnika, zysku anteny i strat kabla. Moduły SX1262 dają maksymalnie 22 dBm, więc limit przekracza się dopiero przy antenach o dużym zysku.</p>
+<a class="btn ghost" href="#kalkulator">Sprawdź swoją instalację</a></div>
+</div></section>
+</div>
+
+<!-- ================= PORADNIKI ================= -->
+<style>
+details.tut{background:var(--s1);border:1px solid var(--line);border-radius:14px;margin-bottom:12px}
+details.tut summary{cursor:pointer;list-style:none;padding:20px 24px;display:flex;align-items:center;gap:16px;font:700 19px "Inter Tight",sans-serif}
+details.tut summary::-webkit-details-marker{display:none}
+details.tut summary::after{content:"+";margin-left:auto;font-size:24px;color:var(--mut)}details.tut[open] summary::after{content:"−"}
+details.tut summary small{display:block;font:14px Inter,sans-serif;color:var(--mut);margin-top:2px}
+details.tut .in{padding:0 24px 22px 80px;color:var(--txt)}
+.ic{width:44px;height:44px;flex:none;border-radius:10px;background:var(--s2);display:grid;place-items:center}
+@media(max-width:600px){details.tut .in{padding:0 20px 20px}}
+</style>
+<div class="view" data-view="poradniki">
+<section class="ph"><div class="wrap">
+<div><div class="crumb">Baza wiedzy</div><h1>Poradniki krok po kroku</h1><p class="lead">Konkretne instrukcje do najczęstszych zadań: od pierwszego wgrania firmware po zdalne zarządzanie repeaterem na maszcie.</p></div>
+<svg viewBox="0 0 420 220" aria-hidden="true"><g font-family="Inter Tight,sans-serif" font-weight="700" font-size="15"><g transform="translate(40 40)"><circle r="18" fill="#ff5a4e"/><text x="-5" y="5" fill="#1a0705">1</text><rect x="30" y="-8" width="200" height="16" rx="8" fill="#172327"/></g><g transform="translate(40 100)"><circle r="18" fill="#ff5a4e"/><text x="-5" y="5" fill="#1a0705">2</text><rect x="30" y="-8" width="260" height="16" rx="8" fill="#172327"/></g><g transform="translate(40 160)"><circle r="18" fill="#24343a"/><text x="-5" y="5" fill="#93a7ad">3</text><rect x="30" y="-8" width="160" height="16" rx="8" fill="#172327"/></g></g><path d="M40 58v24M40 118v24" stroke="#5c7880" stroke-width="2"/><path d="M330 150l18 18 36-40" fill="none" stroke="#5fd39a" stroke-width="5"/></svg>
+</div></section>
+<section class="sec"><div class="wrap" style="max-width:900px">
+<details class="tut" open><summary><span class="ic">⚡</span><span>Wgranie firmware przez przeglądarkę<small>10 minut · każda obsługiwana płytka</small></span></summary><div class="in"><ol>
+<li>Otwórz <a href="https://meshcore.io/flasher">meshcore.io/flasher</a> w Chrome lub Edge na komputerze (Firefox i Safari nie obsługują Web Serial).</li>
+<li>Podłącz płytkę kablem USB z liniami danych. Kabel tylko do ładowania nie zadziała.</li>
+<li>Wybierz model płytki i rodzaj firmware: Companion (Bluetooth lub USB), Repeater albo Room Server.</li>
+<li>Przy pierwszym wgraniu zaznacz kasowanie pamięci. Płytki nRF52 mogą wymagać dwukrotnego wciśnięcia RESET, aby wejść w tryb bootloadera.</li>
+<li>Po zakończeniu płytka uruchomi się ponownie. Companion połącz z aplikacją, repeater skonfiguruj komendami.</li></ol></div></details>
+<details class="tut"><summary><span class="ic">📡</span><span>Pierwszy repeater<small>30 minut · płytka z firmware Repeater</small></span></summary><div class="in"><ol>
+<li>Wgraj firmware Repeater i połącz się przez USB z narzędziem konfiguracyjnym.</li>
+<li>Ustaw nazwę, pozycję, profil radia, moc, prefiks ścieżki i hasło administratora; gotowy zestaw komend jest w <a href="#konfiguracja">konfiguracji nadajnika</a>.</li>
+<li>Zrestartuj i wyślij <code>advert</code>. W aplikacji na telefonie repeater powinien pojawić się na liście kontaktów.</li>
+<li>Przetestuj zasięg z ziemi, zanim zamontujesz go na dachu.</li>
+<li>Po montażu sprawdź, czy węzeł pojawia się w <a href="https://analyzer.marwoj.net/lcj#/nodes">analizatorze</a> i czy przekazuje pakiety.</li></ol></div></details>
+<details class="tut"><summary><span class="ic">🔑</span><span>Zdalne zarządzanie repeaterem<small>bez wchodzenia na dach</small></span></summary><div class="in"><ol>
+<li>W aplikacji otwórz kontakt repeatera i wybierz zarządzanie zdalne.</li>
+<li>Zaloguj się hasłem administratora ustawionym komendą <code>password</code>.</li>
+<li>Możesz odczytać statystyki, zmienić ustawienia i zrestartować węzeł tymi samymi komendami co przez USB.</li>
+<li>Zmianę parametrów radia rób ostrożnie: po restarcie z innym profilem repeater zniknie z sieci i trzeba będzie do niego wejść fizycznie.</li></ol></div></details>
+<details class="tut"><summary><span class="ic">☀</span><span>Repeater solarny<small>zasilanie bez gniazdka</small></span></summary><div class="in"><ol>
+<li>Wybierz płytkę nRF52 (np. RAK4631 lub Heltec T114) – pobiera kilka razy mniej prądu niż ESP32.</li>
+<li>Policz zapotrzebowanie w <a href="#kalkulator">kalkulatorze baterii</a>. W grudniu w Polsce licz na ok. 1 godzinę pełnego słońca dziennie.</li>
+<li>Akumulator Li-ion z ochroną i ładowaniem w niskich temperaturach dobierz tak, by przetrwał kilka pochmurnych dni.</li>
+<li>Obudowa szczelna, z odpowietrznikiem przeciw kondensacji; panel nachylony stromo na południe, by zrzucał śnieg.</li></ol></div></details>
+<details class="tut"><summary><span class="ic">🧭</span><span>Sprawdzanie zasięgu w terenie<small>companion i telefon</small></span></summary><div class="in"><ol>
+<li>Przed wyjazdem sprawdź na <a href="#zasieg">mapie zasięgu</a>, które repeatery powinny być słyszalne.</li>
+<li>W aplikacji wysyłaj advert w kolejnych punktach i obserwuj, które repeatery odpowiadają i z jakim SNR.</li>
+<li>SNR powyżej 0 dB to pewne łącze; dla SF8 odbiór jest możliwy do ok. −10 dB.</li>
+<li>Zapisuj miejsca bez zasięgu – to najlepsze wskazówki, gdzie przyda się nowy repeater.</li></ol></div></details>
+</div></section>
+</div>
+
+<!-- ================= KALKULATOR ================= -->
+<style>
+.calc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:start}
+.fs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.fs label{display:grid;gap:6px;font-size:14px;color:var(--mut)}
+.res{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:22px}
+.big{font:700 clamp(36px,5vw,52px)/1 "Inter Tight",sans-serif}
+.rgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:18px}
+.rgrid b{display:block;font:700 22px "Inter Tight",sans-serif}.rgrid span{font-size:13px;color:var(--mut)}
+.meter{height:14px;border-radius:7px;background:var(--s2);margin-top:16px;position:relative;overflow:hidden}.meter i{position:absolute;inset:0 auto 0 0;border-radius:7px}
+.good{color:var(--ok)}.bad{color:var(--acc)}.warn{color:var(--room)}
+@media(max-width:860px){.calc{grid-template-columns:minmax(0,1fr)}}
+</style>
+<div class="view" data-view="kalkulator">
+<section class="ph"><div class="wrap">
+<div><div class="crumb">Baza wiedzy</div><h1>Kalkulator SNR i baterii</h1><p class="lead">Sprawdź, czy łącze między dwoma punktami ma zapas, ile trwa nadanie pakietu i jak długo repeater wytrzyma na akumulatorze lub panelu.</p></div>
+<svg viewBox="0 0 420 220" aria-hidden="true"><rect x="40" y="60" width="130" height="80" rx="10" fill="#172327" stroke="#5fd39a" stroke-width="2"/><rect x="170" y="86" width="10" height="28" rx="3" fill="#5fd39a"/><rect x="52" y="72" width="80" height="56" rx="4" fill="#5fd39a" fill-opacity=".5"/><path d="M240 160 L260 70 L370 70 L350 160Z" fill="#14262a" stroke="#f2c14e" stroke-width="2"/><g stroke="#f2c14e" stroke-opacity=".5"><path d="M268 100h90M262 130h90M290 70l-14 90M320 70l-12 90"/></g><circle cx="360" cy="40" r="16" fill="#f2c14e"/><g stroke="#f2c14e" stroke-width="2"><path d="M360 12v-8M388 40h8M380 20l6-6M340 20l-6-6"/></g></svg>
+</div></section>
+<section class="sec"><div class="wrap">
+<h2>Budżet łącza i SNR</h2>
+<p class="lead">Wpisz parametry obu stacji. Straty terenu to dodatkowe tłumienie: około 0 dB dla czystej linii wzroku między masztami, 10–20 dB dla terenu podmiejskiego, 20–40 dB w zabudowie.</p>
+<div class="calc">
+<div class="fs">
+<label>Odległość [km]<input class="inp" id="d" type="number" value="12" min="0.1" step="0.1"></label>
+<label>Moc nadajnika [dBm]<input class="inp" id="ptx" type="number" value="22" min="1" max="30"></label>
+<label>Zysk anteny nadawczej [dBi]<input class="inp" id="gtx" type="number" value="5" step="0.5"></label>
+<label>Straty kabla nadawczego [dB]<input class="inp" id="ltx" type="number" value="1" step="0.1"></label>
+<label>Zysk anteny odbiorczej [dBi]<input class="inp" id="grx" type="number" value="2" step="0.5"></label>
+<label>Straty kabla odbiorczego [dB]<input class="inp" id="lrx" type="number" value="0" step="0.1"></label>
+<label>Straty terenu [dB]<input class="inp" id="lter" type="number" value="15" step="1"></label>
+<label>Spreading factor<select id="sf"><option>7</option><option selected>8</option><option>9</option><option>10</option><option>11</option><option>12</option></select></label>
+<label>Szerokość pasma<select id="bw"><option value="62.5" selected>62.5 kHz</option><option value="125">125 kHz</option><option value="250">250 kHz</option></select></label>
+<label>Wielkość pakietu [B]<input class="inp" id="pl" type="number" value="60" min="1" max="255"></label>
+</div>
+<div class="res">
+<div class="mut" style="font-size:14px">Zapas łącza</div>
+<div class="big" id="rMargin">–</div>
+<div class="meter"><i id="rMeter"></i></div>
+<div class="rgrid">
+<div><b id="rRx">–</b><span>moc odebrana</span></div>
+<div><b id="rSnr">–</b><span>spodziewany SNR</span></div>
+<div><b id="rSens">–</b><span>czułość odbiornika</span></div>
+<div><b id="rFspl">–</b><span>tłumienie wolnej przestrzeni</span></div>
+<div><b id="rMax">–</b><span>maks. odległość przy tych stratach</span></div>
+<div><b id="rToa">–</b><span>czas nadania pakietu</span></div>
+<div><b id="rErp">–</b><span>ERP nadajnika (limit 27 dBm)</span></div>
+<div><b id="rFres">–</b><span>promień strefy Fresnela w połowie</span></div>
+</div>
+<p class="note" id="rVerdict"></p>
+</div>
+</div>
+</div></section>
+<section class="sec alt"><div class="wrap">
+<h2>Czas pracy na baterii i panelu</h2>
+<p class="lead">Szacunek dla repeatera: większość czasu słucha, a nadaje tylko przy przekazywaniu pakietów. Domyślny ruch odpowiada medianie aktywnych repeaterów z regionu.</p>
+<div class="calc">
+<div class="fs">
+<label style="grid-column:1/-1">Płytka<select id="board"><option value="8">nRF52840 + SX1262 (RAK4631, T114)</option><option value="40">ESP32-S3 + SX1262 (Heltec V3)</option><option value="0">własna wartość</option></select></label>
+<label>Prąd w nasłuchu [mA]<input class="inp" id="irx" type="number" value="8" step="0.5"></label>
+<label>Prąd przy nadawaniu [mA]<input class="inp" id="itx" type="number" value="120" step="5"></label>
+<label>Przekazane pakiety na godzinę<input class="inp" id="pph" type="number" value="20" min="0"></label>
+<label>Pojemność akumulatora [mAh]<input class="inp" id="cap" type="number" value="6000" step="100"></label>
+<label>Moc panelu [W]<input class="inp" id="pw" type="number" value="2" step="0.5" min="0"></label>
+<label>Godziny pełnego słońca<select id="sun"><option value="1">grudzień (~1 h)</option><option value="2" selected>marzec / październik (~2 h)</option><option value="4.5">czerwiec (~4,5 h)</option></select></label>
+</div>
+<div class="res">
+<div class="mut" style="font-size:14px">Czas pracy bez słońca</div>
+<div class="big" id="bDays">–</div>
+<div class="rgrid">
+<div><b id="bAvg">–</b><span>średni pobór prądu</span></div>
+<div><b id="bDuty">–</b><span>udział nadawania w czasie</span></div>
+<div><b id="bDay">–</b><span>zużycie na dobę (3,7 V)</span></div>
+<div><b id="bSolar">–</b><span>uzysk panelu na dobę</span></div>
+</div>
+<p class="note" id="bVerdict"></p>
+</div>
+</div>
+<p class="note">Szacunki poglądowe. Uzysk panelu liczony z 60% sprawności całego toru ładowania; akumulator wykorzystany w 80%.</p>
+</div></section>
+</div>
+
+<!-- ================= O NAS ================= -->
+<div class="view" data-view="o-nas">
+<section class="ph"><div class="wrap">
+<div><div class="crumb">O nas</div><h1>Społeczność MeshCore Łódzkie</h1><p class="lead">Jesteśmy otwartą, nieformalną grupą krótkofalowców, elektroników, hobbystów i mieszkańców regionu, którzy wspólnie budują niezależną sieć łączności radiowej w województwie łódzkim.</p></div>
+<svg id="aboutMap" viewBox="0 0 10 10" aria-hidden="true"></svg>
+</div></section>
+<section class="sec"><div class="wrap grid3">
+<div class="card"><h3 style="margin-top:0">Co robimy</h3><p>Stawiamy i utrzymujemy repeatery, pomagamy nowym osobom dobrać i skonfigurować sprzęt, uzgadniamy wspólny profil radiowy i dbamy o porządek w nazwach węzłów.</p></div>
+<div class="card"><h3 style="margin-top:0">Dlaczego</h3><p>Sieć działa niezależnie od internetu i operatorów. Przydaje się na co dzień, w terenie, na wydarzeniach i wtedy, gdy zawiodą inne środki łączności.</p></div>
+<div class="card"><h3 style="margin-top:0">Zasady</h3><p>Sieć jest wspólna i niekomercyjna. Nadajemy zgodnie z przepisami pasma 868 MHz, nie zaśmiecamy eteru zbędnym ruchem i dzielimy się wiedzą.</p></div>
+</div></section>
+<section class="sec alt"><div class="wrap split">
+<div><h2>Sieć w liczbach</h2><p class="lead">Region rośnie z miesiąca na miesiąc. Poniżej liczba węzłów, które po raz pierwszy pojawiły się w analizatorze w kolejnych miesiącach (spośród aktywnych w ostatnich 30 dniach).</p><a class="btn" href="#kontakt">Dołącz do nas</a></div>
+<div class="bars" id="growth"></div>
+</div></section>
+</div>
+
+<!-- ================= KONTAKT ================= -->
+<div class="view" data-view="kontakt">
+<section class="ph"><div class="wrap">
+<div><div class="crumb">Kontakt</div><h1>Napisz do nas</h1><p class="lead">Chcesz postawić repeater, udostępnić dach lub maszt, zgłosić problem z węzłem albo zapytać o sprzęt? Odpisujemy na wiadomości e-mail.</p></div>
+<svg viewBox="0 0 420 220" aria-hidden="true"><rect x="70" y="50" width="220" height="140" rx="12" fill="#172327" stroke="#5c7880" stroke-width="2"/><path d="M70 62l110 70 110-70" fill="none" stroke="#ff5a4e" stroke-width="2.5"/><path d="M300 110h40" stroke="#5c7880" stroke-width="2" stroke-dasharray="4 5" class="flow"/><circle cx="360" cy="110" r="14" fill="#ff5a4e"/><g fill="none" stroke="#ff5a4e" stroke-width="1.6"><path d="M378 92q14 18 0 36M386 82q24 28 0 56"/></g></svg>
+</div></section>
+<section class="sec"><div class="wrap grid2">
+<div class="card"><div class="mut" style="font-size:14px">E-mail</div>
+<div style="font:700 clamp(22px,3vw,30px) 'Inter Tight',sans-serif;margin:8px 0 18px;overflow-wrap:anywhere">meshcore.lodz@proton.me</div>
+<div class="cta"><a class="btn" href="mailto:meshcore.lodz@proton.me">Napisz wiadomość</a><button class="btn ghost" type="button" data-copy="meshcore.lodz@proton.me">Kopiuj adres</button><span class="msg" role="status"></span></div></div>
+<div class="card"><h3 style="margin-top:0">W wiadomości warto podać</h3><ul style="color:var(--txt);padding-left:20px;margin:0">
+<li>miejscowość i przybliżoną wysokość planowanej anteny,</li><li>posiadany sprzęt (płytka, antena, zasilanie),</li><li>nazwę węzła, jeśli pytanie dotyczy istniejącego repeatera.</li></ul></div>
+<div class="card"><h3 style="margin-top:0">Na antenie</h3><p>Najszybciej spotkasz nas w samej sieci: ustaw profil regionu, wyślij advert i napisz na kanale publicznym.</p><a class="go" href="#podstawy">Jak zacząć →</a></div>
+<div class="card"><h3 style="margin-top:0">Stan sieci</h3><p>Aktualne węzły, pakiety i ścieżki widać w analizatorze CoreScope dla regionu.</p><a class="go" href="https://analyzer.marwoj.net/lcj#/live">Otwórz analizator ↗</a></div>
+</div></section>
+</div>
+</main>
+
+<style>
+footer{padding:48px 0 36px;background:#080d0f;border-top:1px solid var(--line)}
+footer .wrap{display:grid;grid-template-columns:minmax(0,1.4fr) repeat(3,minmax(0,1fr));gap:32px}
+footer h3{font-size:15px;margin-bottom:10px}
+footer ul{list-style:none;margin:0;padding:0;display:grid;gap:6px;font-size:15px}
+footer a{color:var(--mut);text-decoration:none}footer a:hover{color:var(--ink)}
+.fbot{max-width:1240px;margin:36px auto 0;padding:20px 20px 0;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;color:var(--mut);font-size:14px}
+@media(max-width:860px){footer .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}footer .wrap>div:first-child{grid-column:1/-1}}
+</style>
+<footer><div class="wrap">
+<div><a class="logo" href="#start">MeshCore <b>Łódzkie</b></a><p class="mut" style="max-width:46ch;margin-top:12px">Otwarta, oddolna sieć radiowa MeshCore w województwie łódzkim i okolicach.</p><p class="mut">meshcore.lodz@proton.me</p></div>
+<div><h3>Sieć</h3><ul><li><a href="#meshcore">Czym jest MeshCore</a></li><li><a href="#zasieg">Zasięg sieci</a></li><li><a href="https://analyzer.marwoj.net/lcj#/map">Mapa na żywo</a></li></ul></div>
+<div><h3>Jak zacząć?</h3><ul><li><a href="#podstawy">Podstawy</a></li><li><a href="#sprzet">Wybór sprzętu</a></li><li><a href="#konfiguracja">Konfiguracja nadajnika</a></li></ul></div>
+<div><h3>Baza wiedzy</h3><ul><li><a href="#teoria">Teoria i normy</a></li><li><a href="#poradniki">Poradniki</a></li><li><a href="#kalkulator">Kalkulator SNR i baterii</a></li><li><a href="https://github.com/meshcore-dev/MeshCore">GitHub MeshCore</a></li></ul></div>
+</div>
+<div class="fbot"><span>EU 869.618 MHz · SF8 · 62.5 kHz · CR8</span></div>
+</footer>
+
+<script>
+{
+const RAW0=[["ESI_Zbyszko_SP7ENI🦂","C",51.58238,18.71602,"2026-12-14T10:23:00Z","2026-11-07",null,2,"15170be7"],["PL/LD/RPT Olechow☀️","R",51.74049,19.56899,"2026-12-14T10:23:00Z","2026-10-21",926,2,"997997dd"],["PL/LDZ/TEO/LNIANA-RPT","R",51.79651,19.38222,"2026-12-14T10:22:00Z","2026-10-21",219,2,"6440b528"],["PL/LD/RPT Centrum ☀","R",51.76865,19.46331,"2026-12-14T10:22:00Z","2026-06-05",2610,2,"3b209c40"],["thinkBIG KOLUMNA","R",51.612,19.20269,"2026-12-14T10:21:00Z","2026-10-25",229,1,"d2176b2c"],["RPT-WOLA-RAK by riko","R",51.97747,20.06207,"2026-12-14T10:21:00Z","2026-06-03",3200,2,"b373156c"],["EPD_Wartkowice_RPT_20","R",51.99739,19.04952,"2026-12-14T10:20:00Z","2026-06-03",489,2,"3d2a1678"],["SP7KZK-1","R",51.5933,18.73327,"2026-12-14T10:20:00Z","2026-06-11",826,3,"871e2be7"],["Z A C H Ó D 📡LDZ☀","R",51.79836,19.43894,"2026-12-14T10:20:00Z","2026-11-12",680,1,"70166292"],["KONEKTOR5000.PL Lodz *","R",51.7963,19.41165,"2026-12-14T10:20:00Z","2026-06-03",315,null,"68cb69a1"],["WOL-BRAMPI-STACJA-SOL","R",51.52853,19.8018,"2026-12-14T10:19:00Z","2026-12-02",230,2,"b2e27efe"],["ETM Będków","R",51.58777,19.74682,"2026-12-14T10:19:00Z","2026-11-14",73,2,"36682695"],["ESI_WOLFFRAMEPL_RPT🔌","R",51.5837,18.71017,"2026-12-14T10:19:00Z","2026-12-14",138,1,"591c5939"],["ESI Mi__SMokry>>>>","R",51.62889,18.54831,"2026-12-14T10:19:00Z","2026-10-04",238,2,"44aca582"],["EPD_Sarnow_RPT","R",51.84616,19.15233,"2026-12-14T10:19:00Z","2026-09-04",733,2,"940ea2dc"],["Dionizow-R_SP7QHR","R",51.62994,18.97039,"2026-12-14T10:17:00Z","2026-06-03",83,3,"1f017cb3"],["PL/LD/RPT Nawrot ☀️","R",51.76331,19.46448,"2026-12-14T10:17:00Z","2026-08-21",576,2,"902f6f19"],["EZD_Panorama_R2📡","R",51.60176,18.94392,"2026-12-14T10:17:00Z","2026-08-14",171,2,"30470ffc"],["RPT-ML","R",51.97036,20.0851,"2026-12-14T10:16:00Z","2026-10-08",1405,2,"2b3bd1c4"],["UrzeczeV4-Atk20","R",52.10639,19.74259,"2026-12-14T10:16:00Z","2026-06-02",2008,1,"ce9fca18"],["EPD_Poddebice_RPT2_☀","R",51.8973,18.96126,"2026-12-14T10:15:00Z","2026-07-29",804,2,"f3730f76"],["DW 80 EPD_Wartkowice_10","R",51.99825,19.03862,"2026-12-14T10:15:00Z","2026-06-05",841,3,"8d9d4aff"],["LANDA 3 Łódź","R",51.79263,19.44369,"2026-12-14T10:13:00Z","2026-06-02",106,1,"f6ba4b81"],["EOP ZARZECIN REP-02 HV4","R",51.40927,19.92713,"2026-12-14T10:06:00Z","2026-10-28",135,1,"9580c9ab"],["R2D2-14","R",51.82166,19.32215,"2026-12-14T10:03:00Z","2026-11-03",1480,1,"1750d67a"],["PL/Lodz/Aleksandrow/AYZ","R",51.81117,19.30512,"2026-12-14T10:03:00Z","2026-08-11",275,1,"d2dadf23"],["LODZ/RADO*","R",51.82054,19.43144,"2026-12-14T10:03:00Z","2026-06-03",434,3,"4343c8f0"],["Face_Repeater","R",51.74823,19.4149,"2026-12-14T10:03:00Z","2026-07-09",270,1,"12d1ea17"],["RPT/LODZ/LAGIEWNICKA","R",51.79557,19.4544,"2026-12-14T09:56:00Z","2026-06-03",342,2,"c8a2d6dc"],["ESI_Zbyszko_03_nRF","R",51.46038,18.76173,"2026-12-14T09:52:00Z","2026-10-24",741,3,"94c1f01a"],["ESI_Zbyszko_01_nRF☀","R",51.58273,18.71446,"2026-12-14T09:52:00Z","2026-06-02",236,3,"1631aa2b"],["KokoWiśniowa#rpt🐕","R",51.72127,19.61438,"2026-12-14T09:50:00Z","2026-06-02",514,1,"c26baea9"],["ESI_Zbyszko_02_32S3☀","R",51.58279,18.71716,"2026-12-14T09:50:00Z","2026-06-03",2252,3,"11d13735"],["ESI_Kmicica_RPT_Julian","R",51.57071,18.71005,"2026-12-14T09:50:00Z","2026-07-08",148,null,"95a85f54"],["thinkBIG DOBROŃ","R",51.64517,19.23956,"2026-12-14T09:48:00Z","2026-07-28",158,1,"4bc3a5ff"],["PL/LD/RPT Sienkiewicza","R",51.75028,19.46467,"2026-12-14T09:29:00Z","2026-09-25",248,3,"777777e9"],["ESI_Dedal 2☀️","R",51.59067,18.51115,"2026-12-14T09:29:00Z","2026-10-11",122,2,"f9beb19f"],["Marzynek-R_FCS","R",51.56618,18.94014,"2026-12-14T09:24:00Z","2026-06-03",100,3,"2837dd9f"],["SQ7KRJ-Rososza-Rep","R",51.55073,19.07055,"2026-12-14T09:24:00Z","2026-06-03",167,3,"d902c1e3"],["Borsuk Mobile RPT 1","R",51.73958,19.43215,"2026-12-14T09:24:00Z","2026-12-03",201,1,"9a86b41b"],["Czyzeminek","R",51.64509,19.4395,"2026-12-14T09:23:00Z","2026-11-14",244,null,"f88e1560"],["ROOMSR/LODZ/LAGIEWNICKA","S",51.79564,19.45444,"2026-12-14T09:23:00Z","2026-06-15",148,2,"e932f691"],["SP7Q_RPT_SOLAR","R",51.79135,19.4632,"2026-12-14T09:22:00Z","2026-10-30",106,2,"f613ca85"],["EPA_ML *","R",51.65263,19.38037,"2026-12-14T09:20:00Z","2026-06-03",102,1,"f6dd8e72"],["ESI_Zbyszko_04_nRF","R",51.58585,18.72619,"2026-12-14T09:16:00Z","2026-11-05",59,3,"c9c49daa"],["Tubadzin_LD_SDZ","R",51.65354,18.56063,"2026-12-14T09:01:00Z","2026-11-29",864,1,"268b9f5d"],["ESI Mi_ATK10{-I-I-I-I","R",51.6264,18.54221,"2026-12-14T08:54:00Z","2026-10-26",440,2,"78725222"],["SQ7JM-LOD-REP","R",51.80759,19.5134,"2026-12-14T08:47:00Z","2026-11-20",529,null,"a57884ac"],["LDZ Teo SP7NC R2 🌐","R",51.79926,19.37813,"2026-12-14T08:42:00Z","2026-06-03",31,2,"89227619"],["SP7ABX_RPT_EPD_FUŁKI","R",51.83917,19.03601,"2026-12-14T08:40:00Z","2026-11-28",491,2,"100755c4"],["LDZ Teo SP7NC R1 🌐","R",51.79905,19.37802,"2026-12-14T08:37:00Z","2026-06-05",111,2,"75761e69"],["EZD-R_SP7PZS📡","R",51.59616,18.97572,"2026-12-14T08:37:00Z","2026-07-20",83,3,"733f411c"],["Lask-R2_SP7PLA📡","R",51.58701,19.1626,"2026-12-14T08:34:00Z","2026-10-06",386,3,"276f5ed3"],["Kolumna-R_SQ7RAF🛩️","R",51.61553,19.18376,"2026-12-14T08:34:00Z","2026-07-08",653,3,"5d13b241"],["Ostrow SP7NC R2 🌐","R",51.59464,19.18456,"2026-12-14T08:34:00Z","2026-06-03",58,2,"3613fb96"],["Lask-R1_SP7PLA📡","R",51.58508,19.13272,"2026-12-14T08:33:00Z","2026-09-10",53,2,"0d089ff0"],["LDZ-RJ07-Zabiczki 🔆","R",51.75569,19.28571,"2026-12-14T08:33:00Z","2026-10-07",39,null,"4d80e4ed"],["RPT Tramwajowa SP7PAB","R",51.77139,19.47682,"2026-12-14T08:32:00Z","2026-06-02",295,1,"fa445e0c"],["PL/LD/RPT ICZMP ☀","R",51.70533,19.48015,"2026-12-14T08:30:00Z","2026-08-24",997,3,"8888887d"],["Keblinator 3000 🤖","C",51.93079,19.506,"2026-12-14T08:23:00Z","2026-09-30",null,2,"f80227ef"],["Rep SP7MKG Baza","R",51.91425,19.36521,"2026-12-14T08:22:00Z","2026-09-03",418,2,"ca2fc4de"],["KEBLINY-ATK10-RPT","R",51.93076,19.50613,"2026-12-14T08:22:00Z","2026-08-27",489,2,"37937185"],["RPT pentoda.pl","R",51.7873,19.46287,"2026-12-14T08:09:00Z","2026-06-03",230,1,"d2beb885"],["Urzecze ELC RPT","R",52.10641,19.74259,"2026-12-14T08:07:00Z","2026-06-03",663,1,"5de8d706"],["RPT Rzgow *","R",51.66472,19.48156,"2026-12-14T08:05:00Z","2026-10-31",820,3,"9c8ce1ab"],["SP7VCL Łódź Repeater","R",51.73429,19.46526,"2026-12-14T07:58:00Z","2026-11-19",157,2,"813d68c9"],["KEBLINY-RPT","R",51.93181,19.50334,"2026-12-14T07:58:00Z","2026-08-30",180,2,"6a3f1fee"],["EZD_Grzybowa📡","R",51.59276,18.91476,"2026-12-14T07:53:00Z","2026-06-02",149,2,"5903877c"],["Teodory-R_SQ7RAF🛩️","R",51.56493,19.19349,"2026-12-14T07:53:00Z","2026-06-03",34,2,"07bfdf34"],["EPA_MGC270_REP_AC","R",51.65802,19.3661,"2026-12-14T07:47:00Z","2026-07-08",445,1,"e30b448a"],["EPD_Zygry_01","R",51.78837,18.9484,"2026-12-14T07:46:00Z","2026-07-05",29,1,"2cd99d72"],["PL/LD/RPT Gorna ✷","R",51.73484,19.45236,"2026-12-14T07:42:00Z","2026-10-18",82,2,"2ef95dab"],["SQ7OTG Ozorkow","R",51.96721,19.26433,"2026-12-14T07:38:00Z","2026-07-24",478,1,"4e4ef980"],["TEST Lodz 101","R",51.7761,19.49441,"2026-12-14T07:38:00Z","2026-11-22",632,2,"845a054b"],["Ostrow SP7NC R1 🌐","R",51.59482,19.18447,"2026-12-14T07:36:00Z","2026-06-03",68,2,"51cdb43a"],["ESI_Dedal 7☀️ Atk10","R",51.58813,18.71856,"2026-12-14T07:28:00Z","2026-08-24",405,3,"ee7467f3"],["EZG Stare Krasnodęby","R",51.87605,19.22098,"2026-12-14T07:24:00Z","2026-11-23",216,3,"1c01ae7c"],["Repeater d272","R",51.80708,19.36082,"2026-12-14T07:06:00Z","2026-08-24",237,1,"d272baaa"],["ESI_WOLFRAME_SOL🔆RPT","R",51.57657,18.7456,"2026-12-14T07:01:00Z","2026-06-03",180,1,"6dbfedec"],["PL/LODZ/ST-1","R",51.73766,19.56171,"2026-12-14T06:37:00Z","2026-07-08",463,2,"21fcf90e"],["LDZ-RJ01-Olechow_A 🔆","R",51.74038,19.56959,"2026-12-14T06:15:00Z","2026-11-08",164,3,"a9c42a6d"],["EOP ZARZECIN REP-01 HV4","R",51.40979,19.92613,"2026-12-14T05:34:00Z","2026-11-25",399,null,"eec2b284"],["PL_MOP_Chojny","R",51.3565,18.52548,"2026-12-14T05:25:00Z","2026-10-16",266,null,"d8a6388b"],["MRKR","R",51.79081,19.46698,"2026-12-14T05:13:00Z","2026-06-24",83,1,"7e4a539f"],["SP7DZM REPEATER*","R",51.21929,18.5777,"2026-12-14T03:49:00Z","2026-09-10",1403,2,"17ab3351"],["bot-lask","C",51.55529,19.06865,"2026-12-14T03:25:00Z","2026-10-31",null,2,"fc2d1605"],["PL-Lodz-Widzew","R",51.76156,19.54368,"2026-12-14T03:17:00Z","2026-11-29",220,null,"31e348b2"],["T O W E R 📡LDZ☀️","R",51.79836,19.43891,"2026-12-14T03:02:00Z","2026-09-18",65,null,"0fd64d26"],["LDZ-RJ09-Widzew_Sta🔆","R",51.76042,19.50527,"2026-12-14T02:59:00Z","2026-11-11",568,3,"96cc4110"],["EZD-Zlota1-SP7OIV","R",51.59547,18.92445,"2026-12-14T02:51:00Z","2026-07-08",105,1,"d0f2f7af"],["RoomSR/EPA_ALDI_Nearby","S",51.65641,19.37852,"2026-12-14T02:39:00Z","2026-07-21",42,1,"7b874485"],["ESI_Bielik_01 🦅","R",51.60704,18.83503,"2026-12-14T02:36:00Z","2026-10-18",86,1,"7e9a0aa3"],["LDZ-RJ10-Bedon 🔆","R",51.73698,19.63444,"2026-12-14T02:33:00Z","2026-12-12",109,3,"3ee013bb"],["SQ7MWJ/EPA/REPEATER","R",51.65607,19.33152,"2026-12-14T01:21:00Z","2026-07-10",50,1,"67243cf0"],["EPA_ALDI_Nearby*","R",51.65624,19.3779,"2026-12-14T00:42:00Z","2026-07-25",1396,1,"e0f31c29"],["LDZ-RJ02-Olechow_C 🔆","R",51.74166,19.56212,"2026-12-14T00:22:00Z","2026-11-10",517,3,"181b78c8"],["PL/Lodz/Dbwa/RPT","R",51.7408,19.49191,"2026-12-13T23:41:00Z","2026-08-24",477,2,"4e463aa2"],["Bełchatów RPT SP7SSR","R",51.35781,19.36433,"2026-12-13T23:13:00Z","2026-11-17",101,1,"f64968f6"],["SP7Q_deck","C",51.79178,19.46329,"2026-12-13T23:08:00Z","2026-11-10",null,2,"1d7cd0f4"],["DiegoFoxy_Repeater","R",51.75691,19.3564,"2026-12-13T22:27:00Z","2026-08-23",275,1,"b4a9d3d5"],["HF7ASWitaminaBialaRPT3*","R",51.25615,18.4919,"2026-12-13T22:25:00Z","2026-10-16",158,1,"d9f900a2"],["LDZ-RJ52 🔋","S",51.75592,19.2859,"2026-12-13T22:16:00Z","2026-12-05",39,3,"4d24366e"],["LDZ-RJ50🔋","S",51.74184,19.56131,"2026-12-13T20:25:00Z","2026-12-01",219,3,"3110c0e0"],["👹PL_EPD_AZZI👹","C",51.84729,19.15229,"2026-12-13T19:12:00Z","2026-11-30",null,null,"3e73e79f"],["linux-ldz-rpt","R",51.75123,19.41375,"2026-12-13T18:55:00Z","2026-11-24",963,3,"aab9bb79"],["SP7CQB-C13","C",51.75982,19.28926,"2026-12-13T18:53:00Z","2026-12-04",null,null,"e786e053"],["PL/EZG/Beldow-KW","R",51.84065,19.19367,"2026-12-13T18:39:00Z","2026-12-07",41,1,"0b38128f"],["nrf52_4W_widzew","R",51.75769,19.52169,"2026-12-13T17:14:00Z","2026-09-20",260,null,"04ebf6cb"],["EPA_HD_RPT_SOL","R",51.58627,19.38098,"2026-12-13T14:16:00Z","2026-11-29",73,null,"340255ed"],["obserwator_malymiki","R",51.82084,19.43209,"2026-12-13T13:19:00Z","2026-10-11",15,1,"462a6a89"],["PL/EZG/Sanie/7OK🌞","R",51.81768,19.25538,"2026-12-13T11:59:00Z","2026-08-24",265,null,"ac68358c"],["D$Tmc","R",51.3933,19.3989,"2026-12-13T11:52:00Z","2026-12-04",19,1,"dd34aa92"],["Rafix","C",51.75614,19.42414,"2026-12-13T11:32:00Z","2026-12-12",null,2,"18ca3719"],["Bełchatów RPT 📡","R",51.35004,19.36243,"2026-12-13T10:07:00Z","2026-11-27",958,1,"60e6b883"],["MeshCore-SP7UTO-04p","C",51.59268,18.73516,"2026-12-13T08:12:00Z","2026-11-27",null,null,"04773374"],["SP7WST","C",51.76088,19.54629,"2026-12-12T23:42:00Z","2026-11-27",null,1,"c18c9988"],["BRAMPI-OpenHop","R",51.52,19.8,"2026-12-12T20:03:00Z","2026-12-08",931,2,"b3ea9268"],["Bożenka RPT","R",51.70102,19.47532,"2026-12-12T19:28:00Z","2026-12-12",99,3,"0a03b562"],["EP Piotrków Tryb. SOL","R",51.42143,19.68066,"2026-12-12T17:16:00Z","2026-12-09",178,1,"85c9e5c4"],["K-Flex Repeater","R",52.01098,18.82119,"2026-12-12T13:41:00Z","2026-07-20",238,1,"9d0fb87f"],["Augustynów RPT 📡","R",51.32389,19.42918,"2026-12-12T13:05:00Z","2026-11-16",146,1,"65e7045c"],["BOT-Bożenka #botlodzki","C",51.70766,19.47026,"2026-12-12T05:07:00Z","2026-10-26",null,null,"3c807aef"],["EZD_Panorama_R1📡","R",51.60316,18.94746,"2026-12-12T04:27:00Z","2026-10-04",403,null,"69772cfd"],["HF7ASWielunRPT1*","R",51.21848,18.60391,"2026-12-12T03:34:00Z","2026-11-08",1397,null,"3b39c2b3"],["LGO Hv3","R",51.77582,19.39143,"2026-12-11T19:37:00Z","2026-10-29",107,null,"05fabfd7"],["T O W E R📡Ranczo☀","R",51.5672,19.22739,"2026-12-11T14:59:00Z","2026-11-04",506,null,"2f187c67"],["PL/LDZ/TEO/TRAKTOROWA","R",51.79252,19.39336,"2026-12-11T14:16:00Z","2026-10-31",94,null,"2824d1b2"],["Borsuk Companion","C",51.73926,19.43326,"2026-12-11T08:16:00Z","2026-11-25",null,null,"3bfda6c7"],["EL-Gorna","R",51.71985,19.44239,"2026-12-10T21:06:00Z","2026-12-10",138,null,"451fd795"],["Tomek SP7TPC 🌐","C",51.70338,19.47802,"2026-12-10T15:48:00Z","2026-11-01",null,null,"1df946fb"],["EPD_Poddebice_RPT☀️","R",51.89941,18.96609,"2026-12-10T00:39:00Z","2026-06-28",884,null,"40eccb61"],["Piotr SP7NC/M 🌐","C",51.80028,19.37866,"2026-12-09T12:15:00Z","2026-12-09",null,null,"1731a74b"],["SP7MPT/MOBILE","C",51.79565,19.45514,"2026-12-08T13:57:00Z","2026-12-08",null,null,"d6e33af5"],["SQ7KRJ-WB-rpt","R",51.52013,19.14624,"2026-12-08T12:27:00Z","2026-10-06",93,null,"b683efcd"],["PL/LD/RPT/Obywatelska","R",51.73929,19.43323,"2026-12-08T06:55:00Z","2026-11-24",126,null,"4fd8b591"],["RJ40-test","R",51.76383,19.45856,"2026-12-08T00:11:00Z","2026-12-08",0,null,"51f73b89"],["HF7ASWielunRPT2*","R",51.20878,18.59471,"2026-12-06T22:08:00Z","2026-11-23",0,null,"0cdc3646"],["Bodzio V4 Retkinia Lodz","C",51.74805,19.41515,"2026-12-06T16:38:00Z","2026-10-27",null,null,"9cad5610"],["Riko ES SKC Home & Bot","C",51.97813,20.05834,"2026-12-06T01:33:00Z","2026-11-05",null,null,"b8f68f4b"],["SP7MP_2","C",51.7919,19.48232,"2026-12-05T17:00:00Z","2026-12-05",null,null,"517fbe3f"],["SQ7OFG CARDPUTER","C",51.73242,19.50526,"2026-12-05T16:44:00Z","2026-12-05",null,null,"93c1bab5"],["ELW Gospodarz ☀️","R",51.65662,19.45767,"2026-12-05T06:02:00Z","2026-08-17",422,null,"7a67aa23"],["SP7VCL Mobile","C",51.74463,19.46423,"2026-12-03T16:15:00Z","2026-11-19",null,null,"10885bd1"],["PL/LDZ/TEO/GABER-2🔌","R",51.79389,19.39834,"2026-12-03T06:54:00Z","2026-08-24",120,null,"505f6b66"],["Borsuk Mobile RPT","R",51.77331,19.41521,"2026-12-02T16:06:00Z","2026-11-26",329,null,"3defb41a"],["ESI_Galaktyka Kołchoz","R",51.65189,18.55746,"2026-12-02T01:25:00Z","2026-09-28",103,null,"f5cf5730"],["Kielchinów","C",51.34613,19.4386,"2026-11-30T18:31:00Z","2026-11-30",null,null,"211320ed"],["thinkBIG Szkoła 💡","C",51.64512,19.2394,"2026-11-30T16:54:00Z","2026-11-30",null,null,"691dbfb1"],["Tomek SP7TPC T096","C",51.70142,19.4824,"2026-11-30T11:22:00Z","2026-11-13",null,null,"5b2a491e"]];
+const GEN0="2026-12-14T10:24:00Z";
+const B=[[19.993,51.134],[19.988,51.13],[19.992,51.113],[19.989,51.093],[19.986,51.077],[20.026,51.07],[20.052,51.063],[20.05,51.038],[20.05,51.018],[20.038,51],[20.04,50.99],[20.036,50.973],[20.025,50.968],[20.017,50.962],[19.958,50.99],[19.956,51.006],[19.936,51.011],[19.91,51.027],[19.886,51.048],[19.873,51.04],[19.867,51.034],[19.865,51.024],[19.862,51.019],[19.864,51.006],[19.855,50.999],[19.833,50.977],[19.831,50.965],[19.833,50.957],[19.835,50.95],[19.846,50.944],[19.847,50.938],[19.845,50.929],[19.835,50.917],[19.823,50.916],[19.814,50.91],[19.804,50.908],[19.795,50.905],[19.793,50.901],[19.789,50.897],[19.785,50.892],[19.778,50.885],[19.774,50.878],[19.746,50.861],[19.744,50.855],[19.732,50.85],[19.712,50.844],[19.686,50.845],[19.665,50.855],[19.66,50.871],[19.635,50.879],[19.603,50.89],[19.583,50.905],[19.561,50.904],[19.529,50.895],[19.509,50.881],[19.491,50.88],[19.471,50.886],[19.471,50.894],[19.468,50.91],[19.466,50.923],[19.447,50.935],[19.433,50.955],[19.415,50.975],[19.41,50.978],[19.402,50.991],[19.395,50.996],[19.379,50.995],[19.352,50.996],[19.346,51.011],[19.325,51.019],[19.32,51.03],[19.314,51.047],[19.288,51.044],[19.269,51.035],[19.259,51.034],[19.251,51.039],[19.246,51.034],[19.244,51.025],[19.254,51.01],[19.251,51.003],[19.242,50.992],[19.228,50.988],[19.209,50.985],[19.175,50.99],[19.145,51.01],[19.129,51],[19.109,51.014],[19.095,51.031],[19.071,51.034],[19.047,51.029],[19.056,51.032],[19.056,51.038],[19.046,51.044],[19.029,51.05],[19.01,51.063],[18.993,51.076],[18.978,51.081],[18.961,51.087],[18.946,51.092],[18.931,51.094],[18.912,51.091],[18.897,51.069],[18.883,51.061],[18.858,51.076],[18.801,51.071],[18.781,51.066],[18.743,51.063],[18.72,51.065],[18.697,51.061],[18.675,51.057],[18.656,51.057],[18.629,51.069],[18.623,51.077],[18.608,51.082],[18.578,51.082],[18.573,51.098],[18.562,51.112],[18.555,51.136],[18.54,51.138],[18.518,51.138],[18.52,51.116],[18.516,51.104],[18.503,51.1],[18.489,51.091],[18.469,51.106],[18.456,51.116],[18.433,51.115],[18.4,51.126],[18.383,51.129],[18.37,51.135],[18.359,51.137],[18.345,51.137],[18.332,51.139],[18.313,51.134],[18.304,51.139],[18.291,51.145],[18.27,51.151],[18.255,51.157],[18.246,51.156],[18.232,51.157],[18.221,51.154],[18.206,51.156],[18.194,51.158],[18.184,51.16],[18.167,51.165],[18.163,51.173],[18.167,51.182],[18.176,51.191],[18.162,51.206],[18.172,51.216],[18.178,51.224],[18.174,51.234],[18.172,51.241],[18.167,51.247],[18.169,51.257],[18.171,51.267],[18.164,51.272],[18.153,51.264],[18.129,51.269],[18.116,51.261],[18.11,51.273],[18.103,51.28],[18.119,51.287],[18.109,51.305],[18.092,51.327],[18.076,51.351],[18.101,51.361],[18.125,51.358],[18.139,51.379],[18.19,51.386],[18.195,51.391],[18.2,51.396],[18.207,51.402],[18.207,51.411],[18.206,51.417],[18.208,51.426],[18.199,51.434],[18.191,51.439],[18.215,51.448],[18.235,51.449],[18.258,51.438],[18.286,51.431],[18.316,51.423],[18.341,51.436],[18.353,51.453],[18.358,51.467],[18.362,51.469],[18.382,51.49],[18.376,51.521],[18.373,51.547],[18.367,51.562],[18.371,51.575],[18.375,51.592],[18.356,51.601],[18.368,51.617],[18.35,51.627],[18.378,51.644],[18.37,51.657],[18.357,51.667],[18.372,51.683],[18.383,51.693],[18.393,51.701],[18.412,51.705],[18.409,51.717],[18.416,51.727],[18.403,51.75],[18.422,51.758],[18.429,51.773],[18.411,51.79],[18.426,51.792],[18.444,51.806],[18.448,51.827],[18.472,51.82],[18.466,51.833],[18.471,51.843],[18.484,51.85],[18.513,51.839],[18.533,51.836],[18.545,51.843],[18.574,51.845],[18.603,51.843],[18.635,51.832],[18.666,51.825],[18.684,51.821],[18.689,51.831],[18.691,51.834],[18.693,51.845],[18.695,51.85],[18.698,51.862],[18.723,51.872],[18.721,51.88],[18.736,51.892],[18.746,51.906],[18.759,51.92],[18.753,51.933],[18.742,51.945],[18.738,51.963],[18.715,51.968],[18.733,51.975],[18.731,51.984],[18.721,51.989],[18.73,52.001],[18.728,52.014],[18.724,52.026],[18.718,52.037],[18.722,52.056],[18.744,52.073],[18.763,52.068],[18.797,52.063],[18.816,52.071],[18.84,52.072],[18.858,52.086],[18.866,52.086],[18.876,52.085],[18.884,52.081],[18.896,52.081],[18.904,52.08],[18.916,52.078],[18.93,52.094],[18.944,52.103],[18.942,52.128],[18.924,52.127],[18.911,52.134],[18.916,52.163],[18.924,52.196],[18.95,52.196],[18.966,52.206],[18.988,52.211],[19.019,52.215],[19.066,52.206],[19.085,52.218],[19.074,52.23],[19.102,52.242],[19.095,52.271],[19.075,52.271],[19.05,52.273],[19.032,52.274],[19.038,52.299],[19.047,52.326],[19.065,52.331],[19.076,52.34],[19.103,52.347],[19.124,52.343],[19.142,52.346],[19.159,52.341],[19.185,52.348],[19.206,52.356],[19.217,52.348],[19.225,52.361],[19.241,52.371],[19.277,52.394],[19.309,52.382],[19.292,52.374],[19.312,52.371],[19.327,52.356],[19.349,52.347],[19.378,52.342],[19.418,52.339],[19.44,52.34],[19.46,52.346],[19.486,52.337],[19.493,52.321],[19.513,52.311],[19.536,52.302],[19.567,52.293],[19.599,52.289],[19.615,52.281],[19.628,52.268],[19.639,52.255],[19.683,52.258],[19.698,52.276],[19.727,52.269],[19.751,52.262],[19.78,52.269],[19.79,52.28],[19.823,52.281],[19.85,52.273],[19.871,52.284],[19.867,52.29],[19.886,52.31],[19.911,52.3],[19.939,52.291],[19.964,52.272],[20.002,52.262],[20.03,52.259],[20.038,52.249],[20.073,52.237],[20.063,52.199],[20.087,52.167],[20.116,52.145],[20.142,52.147],[20.163,52.145],[20.185,52.125],[20.215,52.118],[20.252,52.117],[20.267,52.102],[20.267,52.077],[20.248,52.065],[20.223,52.038],[20.201,52.025],[20.209,52.018],[20.224,52.007],[20.262,52],[20.271,51.983],[20.278,51.962],[20.246,51.934],[20.285,51.939],[20.298,51.936],[20.312,51.925],[20.299,51.914],[20.308,51.914],[20.331,51.921],[20.373,51.924],[20.381,51.943],[20.398,51.931],[20.424,51.941],[20.433,51.937],[20.449,51.937],[20.477,51.93],[20.489,51.915],[20.486,51.897],[20.501,51.89],[20.527,51.892],[20.558,51.888],[20.57,51.874],[20.584,51.868],[20.592,51.855],[20.603,51.847],[20.619,51.828],[20.591,51.818],[20.56,51.82],[20.582,51.811],[20.583,51.791],[20.595,51.771],[20.586,51.763],[20.593,51.747],[20.622,51.742],[20.649,51.73],[20.655,51.717],[20.659,51.701],[20.653,51.677],[20.624,51.669],[20.617,51.658],[20.591,51.659],[20.57,51.664],[20.523,51.677],[20.515,51.685],[20.489,51.684],[20.467,51.695],[20.452,51.691],[20.441,51.69],[20.428,51.678],[20.401,51.673],[20.39,51.66],[20.385,51.642],[20.416,51.63],[20.424,51.613],[20.416,51.606],[20.43,51.599],[20.436,51.581],[20.448,51.573],[20.468,51.558],[20.457,51.546],[20.454,51.528],[20.451,51.506],[20.47,51.5],[20.49,51.5],[20.511,51.508],[20.527,51.479],[20.533,51.462],[20.523,51.455],[20.497,51.447],[20.485,51.436],[20.488,51.428],[20.49,51.421],[20.486,51.413],[20.472,51.408],[20.459,51.409],[20.45,51.414],[20.444,51.394],[20.434,51.385],[20.43,51.375],[20.422,51.363],[20.426,51.352],[20.433,51.334],[20.411,51.325],[20.393,51.319],[20.366,51.311],[20.367,51.305],[20.379,51.288],[20.386,51.263],[20.376,51.243],[20.36,51.241],[20.34,51.253],[20.317,51.247],[20.278,51.244],[20.264,51.254],[20.245,51.255],[20.243,51.242],[20.253,51.229],[20.261,51.216],[20.235,51.208],[20.217,51.199],[20.212,51.206],[20.198,51.198],[20.202,51.202],[20.178,51.206],[20.158,51.198],[20.136,51.191],[20.121,51.19],[20.11,51.193],[20.091,51.193],[20.072,51.194],[20.056,51.194],[20.045,51.202],[20.019,51.197],[19.994,51.184],[20.017,51.152],[19.998,51.135]];
+
+function init(RAW,GEN){
+const SNAP=Date.parse(GEN);
+const N=RAW.map(a=>({n:a[0],r:a[1],la:a[2],lo:a[3],ls:Date.parse(a[4]),fs:a[5]||'',rel:a[6],hs:a[7],k:a[8]}));
+const C=[["Łódź",51.759,19.456,1],["Piotrków Tryb.",51.405,19.703,1],["Pabianice",51.664,19.354,0],["Tomaszów Maz.",51.531,20.008,1],["Bełchatów",51.369,19.357,1],["Zgierz",51.855,19.406,0],["Skierniewice",51.955,20.158,1],["Radomsko",51.067,19.445,1],["Kutno",52.231,19.364,1],["Zduńska Wola",51.599,18.939,0],["Sieradz",51.596,18.730,1],["Łowicz",52.107,19.945,1],["Wieluń",51.221,18.570,1],["Łask",51.590,19.133,0],["Poddębice",51.893,18.956,0],["Opoczno",51.376,20.279,0],["Rawa Maz.",51.765,20.255,0],["Łęczyca",52.059,19.200,0],["Brzeziny",51.800,19.757,0],["Wieruszów",51.294,18.155,0],["Pajęczno",51.144,18.998,0],["Konstantynów Ł.",51.747,19.326,0],["Aleksandrów Ł.",51.819,19.304,0],["Ozorków",51.965,19.289,0],["Głowno",51.964,19.716,0],["Rzgów",51.663,19.491,0],["Koluszki",51.744,19.816,0],["Wolbórz",51.501,19.831,0],["Szadek",51.693,18.977,0],["Uniejów",51.975,18.793,0]];
+
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $=id=>document.getElementById(id),$$=s=>document.querySelectorAll(s);
+const setAll=(sel,v)=>$$(sel).forEach(e=>e.textContent=v);
+const RN={R:'Repeater',S:'Room Server',C:'Companion'},RC={R:'var(--rep)',S:'var(--room)',C:'var(--comp)'};
+const km=(a,b,c,d)=>{const r=Math.PI/180,x=(d-b)*r*Math.cos((a+c)/2*r),y=(c-a)*r;return 6371*Math.hypot(x,y)};
+const fmt=(n,d=0)=>n.toLocaleString('pl-PL',{maximumFractionDigits:d,minimumFractionDigits:d});
+const ago=t=>{const h=(SNAP-t)/36e5;return h<1?Math.max(1,Math.round(h*60))+' min temu':h<48?Math.round(h)+' h temu':Math.round(h/24)+' dni temu'};
+
+for(const n of N){let best=null,d=1e9;for(const c of C){const k=km(n.la,n.lo,c[1],c[2]);if(k<d){d=k;best=c[0]}}n.loc=d<3?best:'okolice: '+best+' ('+Math.round(d)+' km)';n.age=(SNAP-n.ls)/36e5}
+
+// projekcja
+const KX=Math.cos(51.6*Math.PI/180),S=1000,P=(la,lo)=>[(lo-18)*KX*S,(52.5-la)*S],kmU=S/111.32;
+const bx=B.map(p=>P(p[1],p[0])),xs=bx.map(p=>p[0]),ys=bx.map(p=>p[1]);
+const ext=[Math.min(...xs)-40,Math.min(...ys)-40,Math.max(...xs)-Math.min(...xs)+80,Math.max(...ys)-Math.min(...ys)+80];
+const inside=(x,y)=>{let c=false;for(let i=0,j=bx.length-1;i<bx.length;j=i++){const[xi,yi]=bx[i],[xj,yj]=bx[j];if((yi>y)!=(yj>y)&&x<(xj-xi)*(y-yi)/(yj-yi)+xi)c=!c}return c};
+const path='M'+bx.map(p=>p[0].toFixed(1)+' '+p[1].toFixed(1)).join('L')+'Z';
+
+// liczby
+const cnt=r=>N.filter(n=>n.r===r).length;
+setAll('.kAll',N.length);$('kAct').textContent=N.filter(n=>n.age<=24).length;
+$('kRel').textContent=fmt(N.reduce((s,n)=>s+(n.rel||0),0));
+setAll('.cR',cnt('R'));setAll('.cS',cnt('S'));setAll('.cC',cnt('C'));
+{const h={};N.forEach(n=>n.hs&&(h[n.hs]=(h[n.hs]||0)+1));const top=Object.entries(h).sort((a,b)=>b[1]-a[1])[0]||['2',0],tot=Object.values(h).reduce((a,b)=>a+b,0);setAll('.hsMain',top[0]+(top[0]==1?' bajt':' bajty'));setAll('.hsNote',`najczęściej deklarowany w regionie (${top[1]} z ${tot} węzłów); 1 B: ${h[1]||0}, 2 B: ${h[2]||0}, 3 B: ${h[3]||0}`)}
+
+// role
+const ROLES=[['C','Companion Radio','Osobiste radio połączone z telefonem przez Bluetooth lub USB. Służy do pisania wiadomości prywatnych i na kanałach. Nie przekazuje ruchu innych.','<rect x="12" y="4" width="16" height="32" rx="3" fill="none" stroke="#5ec8e5" stroke-width="2"/><path d="M17 31h6" stroke="#5ec8e5" stroke-width="2"/><path d="M30 10q4 4 0 8M33 7q7 7 0 14" fill="none" stroke="#93a7ad" stroke-width="1.6"/>'],
+['R','Repeater','Stacjonarny przekaźnik montowany wysoko: na dachu, maszcie lub kominie. Odbiera pakiety i nadaje je dalej, budując zasięg całej sieci.','<path d="M20 12v24M14 36h12M20 12 13 36M20 12l7 24" fill="none" stroke="#ff5a4e" stroke-width="2"/><circle cx="20" cy="10" r="3" fill="#ff5a4e"/><path d="M12 6q-4 4 0 8M28 6q4 4 0 8" fill="none" stroke="#93a7ad" stroke-width="1.6"/>'],
+['S','Room Server','Węzeł przechowujący historię wiadomości grupowych. Urządzenia, które były poza zasięgiem, po powrocie pobierają zaległe wiadomości.','<rect x="6" y="8" width="28" height="9" rx="2" fill="none" stroke="#f2c14e" stroke-width="2"/><rect x="6" y="21" width="28" height="9" rx="2" fill="none" stroke="#f2c14e" stroke-width="2"/><circle cx="11" cy="12.5" r="1.5" fill="#f2c14e"/><circle cx="11" cy="25.5" r="1.5" fill="#f2c14e"/>']];
+const roleHTML=ROLES.map(r=>`<div class="card"><svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true">${r[3]}</svg><h3><span class="dot" style="background:${RC[r[0]]}"></span>${r[1]}</h3><p>${r[2]}</p><p class="mut" style="margin-top:14px;font-size:14px"><b style="color:var(--ink);font:700 22px 'Inter Tight',sans-serif;margin-right:6px">${cnt(r[0])}</b>w regionie</p></div>`).join('');
+$('rolesA').innerHTML=roleHTML;$('rolesB').innerHTML=roleHTML;
+
+// top repeatery
+{const t=N.filter(n=>n.rel).sort((a,b)=>b.rel-a.rel).slice(0,8),m=t.length?t[0].rel:1;
+$('topBars').innerHTML=t.map(n=>`<div class="br"><span class="t">${esc(n.n)}</span><span class="b"><i style="width:${(n.rel/m*100).toFixed(1)}%"></i></span><span class="v">${fmt(n.rel)}</span></div>`).join('')}
+
+// przyrost
+{const mo=['styczeń','luty','marzec','kwiecień','maj','czerwiec','lipiec','sierpień','wrzesień','październik','listopad','grudzień'],g=new Date(SNAP),M=[];for(let i=6;i>=0;i--){const d=new Date(Date.UTC(g.getUTCFullYear(),g.getUTCMonth()-i,1));M.push([d.getUTCFullYear()+'-'+String(d.getUTCMonth()+1).padStart(2,'0'),mo[d.getUTCMonth()]+' '+d.getUTCFullYear(),0])}
+N.forEach(n=>{const m=M.find(x=>n.fs.startsWith(x[0]));if(m)m[2]++});const mx=Math.max(1,...M.map(x=>x[2]));
+$('growth').innerHTML=M.map(x=>`<div class="br"><span class="t">${x[1]}</span><span class="b"><i style="width:${(x[2]/mx*100).toFixed(1)}%"></i></span><span class="v">${x[2]}</span></div>`).join('')}
+
+// małe mapy
+function mini(id,dots){const s=$(id);s.setAttribute('viewBox',ext.join(' '));s.innerHTML=`<path d="${path}" fill="#132328" stroke="#5c7880" stroke-width="3"/>`+N.filter(n=>n.r!=='C').map(n=>{const[x,y]=P(n.la,n.lo);return `<circle cx="${x.toFixed(0)}" cy="${y.toFixed(0)}" r="${dots}" fill="${n.r==='R'?'#ff5a4e':'#f2c14e'}" fill-opacity=".8"/>`}).join('')}
+mini('miniMap',9);mini('aboutMap',9);
+
+// pokrycie
+const G=[];for(let x=ext[0];x<ext[0]+ext[2];x+=4)for(let y=ext[1];y<ext[1]+ext[3];y+=4)if(inside(x,y))G.push([x,y]);
+function coverage(rKm,maxAge){const r2=(rKm*kmU)**2,rp=N.filter(n=>n.r!=='C'&&n.age<=maxAge).map(n=>P(n.la,n.lo));let c=0;for(const g of G){for(const p of rp){const dx=g[0]-p[0],dy=g[1]-p[1];if(dx*dx+dy*dy<=r2){c++;break}}}return c/G.length}
+$('kCov').textContent=Math.round(coverage(6,720)*100)+'%';
+
+// mapa główna
+const svg=$('map');
+let grat='';for(let lo=18;lo<=21;lo+=.5){const a=P(53,lo),b=P(50.5,lo);grat+=`<line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}"/>`}for(let la=50.5;la<=52.5;la+=.25){const a=P(la,17.5),b=P(la,21);grat+=`<line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}"/>`}
+svg.innerHTML=`<defs><clipPath id="clip"><path d="${path}"/></clipPath><pattern id="hat" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" stroke="#1a272b" stroke-width="2"/></pattern></defs>
+<g stroke="#152125" stroke-width="1" vector-effect="non-scaling-stroke">${grat}</g>
+<path d="${path}" fill="#0f191c"/><path d="${path}" fill="url(#hat)" opacity=".6"/>
+<g id="cov" clip-path="url(#clip)" fill="#ff5a4e" fill-opacity=".16"></g>
+<g id="covE" clip-path="url(#clip)" fill="none" stroke="#ff5a4e" stroke-opacity=".28" vector-effect="non-scaling-stroke"></g>
+<path d="${path}" fill="none" stroke="#5c7880" stroke-width="1.6" vector-effect="non-scaling-stroke"/>
+<g id="cities"></g><g id="pts"></g><g id="sel"></g>`;
+svg.setAttribute('preserveAspectRatio','xMidYMid meet');
+let vb=[...ext];
+const scale=()=>{const r=svg.getBoundingClientRect();return r.width?Math.max(vb[2]/r.width,vb[3]/r.height):1};
+const setVB=()=>{svg.setAttribute('viewBox',vb.map(v=>v.toFixed(2)).join(' '));drawLabels()};
+const vis=()=>{const age=+$('age').value,on={};$$('[data-r]').forEach(c=>on[c.dataset.r]=c.checked);return N.filter(n=>on[n.r]&&n.age<=age)};
+function drawPts(){const s=scale(),r=Math.max(2.2,5*s),list=vis().sort((a,b)=>(a.r==='C')-(b.r==='C'));
+$('pts').innerHTML=list.map(n=>{const[x,y]=P(n.la,n.lo);return `<circle data-i="${N.indexOf(n)}" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${n.r==='R'?r:r*.9}" fill="${n.r==='R'?'#ff5a4e':n.r==='S'?'#f2c14e':'#5ec8e5'}" stroke="#0b1113" stroke-width="${(1.4*s).toFixed(2)}" style="cursor:pointer"/>`}).join('')}
+function drawCov(){const on=$('lCov').checked,age=+$('age').value,rk=+$('rad').value,r=rk*kmU;$('radv').textContent=rk+' km';
+const c=(on?N.filter(n=>n.r!=='C'&&n.age<=age):[]).map(n=>{const[x,y]=P(n.la,n.lo);return `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r.toFixed(1)}"/>`}).join('');
+$('cov').innerHTML=c;$('covE').innerHTML=c;$('covNow').textContent=Math.round(coverage(rk,age)*100)+'%'}
+function drawLabels(){const s=scale(),z=ext[2]/vb[2];
+$('cities').innerHTML=!$('lLab').checked?'':C.filter(c=>c[3]||z>1.8).map(c=>{const[x,y]=P(c[1],c[2]),big=c[3];return `<circle cx="${x}" cy="${y}" r="${2*s}" fill="#e6eef0" opacity=".7"/><text x="${x+6*s}" y="${y-6*s}" font-size="${(big?13:11.5)*s}" font-family="Inter,sans-serif" font-weight="${big?600:500}" fill="${big?'#e6eef0':'#93a7ad'}" stroke="#081012" stroke-width="${3*s}" paint-order="stroke">${esc(c[0])}</text>`}).join('');drawPts()}
+function zoom(f,cx,cy){const r=svg.getBoundingClientRect(),s=scale();const px=cx==null?vb[0]+vb[2]/2:vb[0]+(cx-r.left-(r.width-vb[2]/s)/2)*s,py=cy==null?vb[1]+vb[3]/2:vb[1]+(cy-r.top-(r.height-vb[3]/s)/2)*s;const nw=Math.min(ext[2]*1.2,Math.max(ext[2]/40,vb[2]/f)),k=nw/vb[2];vb=[px-(px-vb[0])*k,py-(py-vb[1])*k,vb[2]*k,vb[3]*k];setVB()}
+svg.addEventListener('wheel',e=>{e.preventDefault();zoom(e.deltaY<0?1.25:.8,e.clientX,e.clientY)},{passive:false});
+$('zin').onclick=()=>zoom(1.5);$('zout').onclick=()=>zoom(1/1.5);$('zreset').onclick=()=>{vb=[...ext];$('sel').innerHTML='';setVB()};
+let drag=null;
+svg.addEventListener('pointerdown',e=>{if(e.target.dataset.i)return;drag={x:e.clientX,y:e.clientY,v:[...vb],s:scale()};svg.setPointerCapture(e.pointerId);svg.classList.add('drag')});
+svg.addEventListener('pointermove',e=>{if(drag){vb[0]=drag.v[0]-(e.clientX-drag.x)*drag.s;vb[1]=drag.v[1]-(e.clientY-drag.y)*drag.s;svg.setAttribute('viewBox',vb.join(' '))}});
+svg.addEventListener('pointerup',()=>{drag=null;svg.classList.remove('drag')});
+const tip=$('tip'),box=$('mapbox');
+svg.addEventListener('pointerover',e=>{const i=e.target.dataset.i;if(i==null)return;const n=N[i];tip.innerHTML=`<b>${esc(n.n)}</b><span style="color:${RC[n.r]}">${RN[n.r]}</span> · ${esc(n.loc)}<br><span class="mut">Ostatnio: ${ago(n.ls)}${n.rel!=null?' · przekazane 24 h: '+fmt(n.rel):''}<br>${n.la.toFixed(4)}, ${n.lo.toFixed(4)} · ${esc(n.k)}…</span>`;tip.style.display='block'});
+svg.addEventListener('pointermove',e=>{if(tip.style.display!=='block')return;const r=box.getBoundingClientRect();let x=e.clientX-r.left+14,y=e.clientY-r.top+14;if(x+280>r.width)x-=300;tip.style.left=x+'px';tip.style.top=y+'px'});
+svg.addEventListener('pointerout',e=>{if(e.target.dataset.i!=null)tip.style.display='none'});
+svg.addEventListener('click',e=>{const i=e.target.dataset.i;if(i!=null){$('q').value=N[i].n;filt='all';renderTabs();renderRows();$('wezlyS').scrollIntoView()}});
+function focusNode(n){const[x,y]=P(n.la,n.lo),w=ext[2]/8,h=w*ext[3]/ext[2];vb=[x-w/2,y-h/2,w,h];setVB();const s=scale();$('sel').innerHTML=`<circle cx="${x}" cy="${y}" r="${14*s}" fill="none" stroke="#e6eef0" stroke-width="${2*s}"/>`;$('mapaS').scrollIntoView()}
+$$('.panel input[type=checkbox],#age').forEach(el=>el.addEventListener('change',()=>{drawCov();drawLabels()}));
+$('rad').addEventListener('input',drawCov);
+const ro=new ResizeObserver(()=>drawLabels());ro.observe(svg);
+
+// tabela
+let filt='all',showAll=false;
+const TABS=[['all','Wszystkie',N.length],['R','Repeatery',cnt('R')],['S','Room serwery',cnt('S')],['C','Companiony',cnt('C')]];
+function renderTabs(){$('tabs').innerHTML=TABS.map(t=>`<button type="button" data-f="${t[0]}" aria-pressed="${filt===t[0]}">${t[1]} (${t[2]})</button>`).join('')}
+$('tabs').addEventListener('click',e=>{const f=e.target.closest('button')?.dataset.f;if(f){filt=f;renderTabs();renderRows()}});
+function renderRows(){const q=$('q').value.trim().toLowerCase();
+const list=N.filter(n=>(filt==='all'||n.r===filt)&&(!q||n.n.toLowerCase().includes(q)||n.loc.toLowerCase().includes(q))),lim=showAll||q?list:list.slice(0,25);
+$('rows').innerHTML=lim.map(n=>`<tr data-i="${N.indexOf(n)}"><td class="nm">${esc(n.n)}<span class="k">${esc(n.k)}…</span></td><td>${esc(n.loc)}</td><td><span class="tag"><span class="dot" style="background:${RC[n.r]}"></span>${RN[n.r]}</span></td><td class="ch"><span class="${n.age<=24?'on2':''}">${n.age<=24?'● ':''}${ago(n.ls)}</span> · <span>869.618 MHz · SF8 · 62.5 kHz · CR8</span>${n.rel!=null?` · <span>${fmt(n.rel)} pak./24 h</span>`:''}${n.hs?` · <span>hash ${n.hs} B</span>`:''} · <span>${n.la.toFixed(4)}, ${n.lo.toFixed(4)}</span></td></tr>`).join('')||'<tr><td colspan="4" class="mut">Brak węzłów spełniających kryteria.</td></tr>';
+$('moreBtn').style.display=list.length>lim.length?'':'none';$('moreBtn').textContent=`Pokaż wszystkie (${list.length})`}
+$('rows').addEventListener('click',e=>{const tr=e.target.closest('tr[data-i]');if(tr)focusNode(N[tr.dataset.i])});
+$('q').addEventListener('input',renderRows);$('moreBtn').onclick=()=>{showAll=true;renderRows()};
+
+// sprzęt
+const DEV=[['Heltec WiFi LoRa 32 V3','ESP32-S3','Tania i popularna płytka z ekranem OLED. Dobra na start i na repeater z zasilaniem sieciowym.',['Companion','Repeater (sieć)'],0],
+['Heltec Mesh Node T114','nRF52840','Bardzo niski pobór prądu, opcjonalny ekran. Świetna na repeater solarny i kieszonkowy companion.',['Companion','Repeater solarny'],1],
+['RAK WisBlock 4631','nRF52840','Modułowy system z płytkami bazowymi, obudowami i złączami IPEX. Standard dla trwałych instalacji.',['Repeater solarny','Room server'],2],
+['Seeed SenseCAP T1000-E','nRF52840','Płaskie urządzenie wielkości karty z GPS i akumulatorem. Gotowy, wodoodporny companion do kieszeni.',['Companion'],3],
+['LilyGO T-Deck','ESP32-S3','Klawiatura i kolorowy ekran: można pisać wiadomości bez telefonu.',['Companion samodzielny'],4],
+['Seeed XIAO nRF52840 + Wio-SX1262','nRF52840','Miniaturowy zestaw do samodzielnego złożenia; bardzo energooszczędny przy niewielkim rozmiarze.',['Repeater','Companion DIY'],5]];
+const DEVSVG=[
+'<rect x="30" y="30" width="160" height="70" rx="6" fill="#14262a" stroke="#5c7880" stroke-width="2"/><rect x="44" y="44" width="56" height="32" rx="2" fill="#0b1113"/><text x="50" y="64" fill="#5ec8e5" font-size="9" font-family="ui-monospace,monospace">MeshCore</text><rect x="120" y="46" width="30" height="30" rx="3" fill="#24343a"/><rect x="186" y="56" width="16" height="18" rx="2" fill="#5c7880"/><path d="M170 30V6" stroke="#93a7ad" stroke-width="3"/>',
+'<rect x="40" y="26" width="140" height="78" rx="8" fill="#14262a" stroke="#5c7880" stroke-width="2"/><rect x="56" y="40" width="44" height="44" rx="3" fill="#24343a"/><text x="60" y="66" fill="#93a7ad" font-size="9" font-family="ui-monospace,monospace">nRF52</text><circle cx="150" cy="60" r="8" fill="#5fd39a"/><path d="M180 50h20" stroke="#f2c14e" stroke-width="3"/>',
+'<rect x="24" y="30" width="172" height="70" rx="6" fill="#1b2a1f" stroke="#5c7880" stroke-width="2"/><rect x="40" y="42" width="64" height="46" rx="3" fill="#24343a"/><rect x="116" y="42" width="30" height="20" rx="2" fill="#24343a"/><rect x="150" y="42" width="30" height="20" rx="2" fill="#24343a"/><g fill="#f2c14e"><circle cx="54" cy="52" r="2"/><circle cx="90" cy="52" r="2"/></g><text x="46" y="80" fill="#93a7ad" font-size="9" font-family="ui-monospace,monospace">RAK4631</text>',
+'<rect x="56" y="16" width="108" height="98" rx="16" fill="#e6eef0" fill-opacity=".9"/><rect x="66" y="26" width="88" height="78" rx="10" fill="#cfd9dc"/><circle cx="110" cy="64" r="10" fill="#5c7880"/><rect x="100" y="8" width="20" height="12" rx="4" fill="#93a7ad"/>',
+'<rect x="40" y="14" width="140" height="104" rx="10" fill="#172327" stroke="#5c7880" stroke-width="2"/><rect x="54" y="24" width="112" height="44" rx="3" fill="#0b1113"/><rect x="60" y="32" width="60" height="6" rx="3" fill="#5ec8e5"/><rect x="60" y="44" width="80" height="6" rx="3" fill="#93a7ad"/><g fill="#24343a">'+Array.from({length:20},(_,i)=>`<rect x="${54+(i%10)*11}" y="${76+Math.floor(i/10)*14}" width="9" height="10" rx="2"/>`).join('')+'</g>',
+'<rect x="50" y="34" width="54" height="62" rx="6" fill="#14262a" stroke="#5c7880" stroke-width="2"/><rect x="64" y="50" width="26" height="26" rx="2" fill="#24343a"/><rect x="116" y="34" width="54" height="62" rx="6" fill="#14262a" stroke="#ff5a4e" stroke-width="2"/><rect x="128" y="48" width="30" height="30" rx="3" fill="#24343a"/><path d="M104 65h12" stroke="#93a7ad" stroke-width="3"/><path d="M160 34V10" stroke="#93a7ad" stroke-width="3"/>'];
+$('devs').innerHTML=DEV.map(d=>`<div class="dev"><div class="pic"><svg viewBox="0 0 220 130" aria-hidden="true">${DEVSVG[d[4]]}</svg></div><div class="bd"><h3>${d[0]}</h3><ul><li>Układ: <b style="color:var(--ink)">${d[1]}</b> + SX1262</li><li>${d[2]}</li></ul><div class="chips">${d[3].map(c=>`<span>${c}</span>`).join('')}</div></div></div>`).join('');
+
+// teoria LoRa
+const SNRL={7:-7.5,8:-10,9:-12.5,10:-15,11:-17.5,12:-20};
+function toa(sf,bwk,pl,cr=4){const ts=2**sf/(bwk*1e3),de=ts>0.016?1:0,n=8+Math.max(Math.ceil((8*pl-4*sf+28+16)/(4*(sf-2*de)))*(cr+4),0);return (12.25+n)*ts*1e3}
+const sens=(sf,bwk)=>-174+10*Math.log10(bwk*1e3)+6+SNRL[sf];
+{const t=[7,8,9,10,11,12].map(sf=>[sf,toa(sf,62.5,60)]),m=t[5][1];
+$('sfBars').innerHTML=t.map(([sf,v])=>`<div class="br"><span class="t">SF${sf}${sf===8?' (nasza sieć)':''}</span><span class="b"><i style="width:${(v/m*100).toFixed(1)}%;${sf===8?'':'background:#5c7880'}"></i></span><span class="v">${v<1000?fmt(v)+' ms':fmt(v/1000,1)+' s'}</span></div>`).join('');
+$('sfTab').innerHTML=[7,8,9,10,11,12].map(sf=>`<tr${sf===8?' style="color:var(--acc)"':''}><td>SF${sf}</td><td>${fmt(sens(sf,62.5),1)} dBm</td><td>${fmt(SNRL[sf],1)} dB</td></tr>`).join('')}
+{let d='';for(let i=0;i<=380;i+=2){const seg=i%95/95,ph=2*Math.PI*(3+seg*9)*(i%95)/95;d+=(i?'L':'M')+(20+i)+' '+(110-60*Math.sin(ph)).toFixed(1)}$('chirp').setAttribute('d',d)}
+
+// kalkulator łącza
+const num=id=>parseFloat($(id).value)||0;
+function calcLink(){const d=Math.max(.01,num('d')),f=869.618,sf=+$('sf').value,bw=+$('bw').value;
+const fspl=32.44+20*Math.log10(d)+20*Math.log10(f),eirp=num('ptx')+num('gtx')-num('ltx'),rx=eirp-fspl+num('grx')-num('lrx')-num('lter');
+const se=sens(sf,bw),nf=-174+10*Math.log10(bw*1e3)+6,m=rx-se,snr=rx-nf;
+const maxd=10**((eirp+num('grx')-num('lrx')-num('lter')-se-32.44-20*Math.log10(f))/20),erp=eirp-2.15,fr=8.656*Math.sqrt(d/2*d/2/d/(f/1000));
+$('rMargin').textContent=(m>=0?'+':'')+fmt(m,1)+' dB';$('rMargin').className='big '+(m>=10?'good':m>=0?'warn':'bad');
+const mi=$('rMeter');mi.style.width=Math.max(3,Math.min(100,(m+20)/50*100))+'%';mi.style.background=m>=10?'var(--ok)':m>=0?'var(--room)':'var(--acc)';
+$('rRx').textContent=fmt(rx,1)+' dBm';$('rSnr').textContent=fmt(snr,1)+' dB';$('rSens').textContent=fmt(se,1)+' dBm';$('rFspl').textContent=fmt(fspl,1)+' dB';
+$('rMax').textContent=maxd>=1?fmt(maxd,1)+' km':fmt(maxd*1000)+' m';const t=toa(sf,bw,num('pl'));$('rToa').textContent=t<1000?fmt(t)+' ms':fmt(t/1000,2)+' s';
+$('rErp').textContent=fmt(erp,1)+' dBm';$('rErp').className=erp>27?'bad':'';$('rFres').textContent=fmt(fr,1)+' m';
+$('rVerdict').textContent=(m>=10?'Łącze z dobrym zapasem na zaniki i pogodę.':m>=0?'Łącze możliwe, ale na granicy: przy gorszych warunkach będzie zrywać.':'Przy tych założeniach łącze nie zadziała. Podnieś anteny, zmniejsz straty lub skróć odległość.')+(erp>27?' Uwaga: ERP przekracza limit 27 dBm dla tego podpasma – zmniejsz moc lub zysk anteny.':'')}
+['d','ptx','gtx','ltx','grx','lrx','lter','sf','bw','pl'].forEach(id=>$(id).addEventListener('input',calcLink));
+
+// kalkulator baterii
+{const a=N.filter(n=>n.r==='R'&&n.age<=24&&n.rel).map(n=>n.rel).sort((x,y)=>x-y);if(a.length)$('pph').value=Math.round(a[a.length>>1]/24)}
+function calcBat(){const tx=toa(8,62.5,60)/1000,pph=num('pph'),duty=Math.min(1,pph*tx/3600),irx=num('irx'),itx=num('itx');
+const avg=irx+(itx-irx)*duty,cap=num('cap')*.8,h=cap/avg,dayWh=avg*24*3.7/1000,sol=num('pw')*+$('sun').value*.6;
+$('bDays').textContent=h<48?fmt(h,0)+' h':fmt(h/24,1)+' dni';$('bAvg').textContent=fmt(avg,1)+' mA';$('bDuty').textContent=fmt(duty*100,2)+'%';
+$('bDay').textContent=fmt(dayWh,2)+' Wh';$('bSolar').textContent=fmt(sol,2)+' Wh';$('bSolar').className=sol>=dayWh?'good':'bad';
+$('bVerdict').textContent=num('pw')>0?(sol>=dayWh?`Panel pokrywa dobowe zużycie z zapasem ${fmt(sol/dayWh,1)}×. Akumulator wystarczy na ${fmt(h/24,1)} dni bez słońca.`:`Panel daje tylko ${fmt(sol/dayWh*100)}% dobowego zużycia. Akumulator będzie się rozładowywał; potrzebny większy panel lub oszczędniejsza płytka.`):'Bez panelu: czas pracy zależy wyłącznie od akumulatora.'}
+$('board').addEventListener('change',()=>{const v=+$('board').value;if(v)$('irx').value=v;calcBat()});
+['irx','itx','pph','cap','pw','sun'].forEach(id=>$(id).addEventListener('input',calcBat));
+
+// kopiowanie
+document.addEventListener('click',async e=>{const b=e.target.closest('[data-copy],[data-copyfrom]');if(!b)return;
+let t=b.dataset.copy;if(!t){const el=$(b.dataset.copyfrom).cloneNode(true);el.querySelectorAll('button').forEach(x=>x.remove());t=el.textContent.trim()}
+const msg=b.parentElement.querySelector('.msg');try{await navigator.clipboard.writeText(t);if(msg)msg.textContent='Skopiowano';else{b.textContent='Skopiowano';setTimeout(()=>b.textContent='Kopiuj',1500)}}catch(_){if(msg)msg.textContent=t}});
+$$('[data-scroll]').forEach(b=>b.onclick=()=>$(b.dataset.scroll).scrollIntoView());
+
+// menu
+$('burger').onclick=()=>{const o=$('nav').classList.toggle('open');$('burger').setAttribute('aria-expanded',o)};
+
+// routing
+const VIEWS=[...$$('[data-view]')].map(v=>v.dataset.view);
+function route(){let h=location.hash.slice(1);if(!VIEWS.includes(h))h='start';
+$$('[data-view]').forEach(v=>v.classList.toggle('on',v.dataset.view===h));
+$$('.nav a').forEach(a=>a.classList.toggle('cur',a.getAttribute('href')==='#'+h));
+$$('.dd').forEach(d=>d.querySelector('button').classList.toggle('cur',!!d.querySelector('a.cur')));
+$('nav').classList.remove('open');document.activeElement?.blur?.();window.scrollTo(0,0);
+const t={start:'Sieć MeshCore Łódzkie',meshcore:'Czym jest MeshCore',zasieg:'Zasięg sieci',podstawy:'Podstawy',sprzet:'Wybór sprzętu',konfiguracja:'Konfiguracja nadajnika',baza:'Baza wiedzy',teoria:'Teoria i normy',poradniki:'Poradniki',kalkulator:'Kalkulator SNR i baterii','o-nas':'O nas',kontakt:'Kontakt'}[h];
+document.title=t+' · MeshCore Łódzkie';if(h==='zasieg'){vb=[...ext];requestAnimationFrame(()=>{setVB();drawCov()})}}
+addEventListener('hashchange',route);
+
+renderTabs();renderRows();drawCov();calcLink();calcBat();route();
+}
+(async()=>{let raw=RAW0,gen=GEN0;try{const r=await fetch('nodes.json',{cache:'no-store'});if(r.ok){const j=await r.json();if(j.nodes&&j.nodes.length){raw=j.nodes;gen=j.generated}}}catch(e){}init(raw,gen)})();
+}
+</script>
+</body>
+</html>
